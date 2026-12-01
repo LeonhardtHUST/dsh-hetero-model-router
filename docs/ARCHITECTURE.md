@@ -22,12 +22,16 @@ Host adapter (src/host)
   ├─ presets (ctx.agentPresets)
   ├─ session policy / root model (projections + agent.model.select)
   ├─ team_delegate (ctx.subagents.startActivation)
+  ├─ team_agency (ctx.tools.execute → original summon_expert_team)
   ├─ team_routes / team_tier (ctx.tools)
-  └─ DispatchMonitor (session/event + subagent/end)
+  ├─ ctx.heteroModelRouter service (Team Presets/Agency adapter seam)
+  └─ DispatchMonitor (subagent/start + session/event + subagent/end)
         │
         ▼
 BudgetLedger (src/ledger.ts)
-  atomic in-process queue + atomic JSON rename
+  serialized queue + cross-process lockfile + atomic JSON rename
+  managed leases: reserved → admitted → in_flight → settled/unknown
+  observed leases: observed → observed_settled/observed_unknown
 ```
 
 ## team_delegate 顺序
@@ -43,6 +47,16 @@ BudgetLedger (src/ledger.ts)
 9. `admit` 绑定 activationName/childSessionId，注册 `DispatchMonitor`。
 10. 从 child `assistant/message.usage` 记录 attempt；`subagent/end` 结算；缺失 usage 保留 unknown。
 11. 启动失败在 dispatch 前 cancel；启动后失败不自动重放写任务。
+
+## team_agency 顺序
+
+1. 检查调用者是根 Session；拒绝专家递归。
+2. 确认原 `summon_expert_team` 在当前 step 的 toolSet 中可见。
+3. 为每个 assignment 解析 policy role route，生成完整 `member_models`。
+4. 用 `slotCount = assignments.length` 原子预约并发槽位与批次 AU。
+5. `beginBatch` 记录预期 child 数。
+6. 通过 `ctx.tools.execute` 调用原 Agency 工具，保留 scope/guard/审批/取消。
+7. `finishBatch`：零 child 且调用失败则 cancel；已有 child 则等待 `subagent/end` 后结算；无 usage 保持 unknown。
 
 ## 配置归属
 
@@ -69,6 +83,18 @@ BudgetLedger (src/ledger.ts)
 - `team_tier` 追加 `hetero-router/tier-selected` 事件。
 - 已有 child 使用启动时 route；切档只影响后续 `team_delegate`。
 - 已开始 turn 的 preset composition 仍由 DSH 锁定，插件不尝试重写 composition。
+
+## 非受管理入口
+
+`DispatchMonitor` 监听 `subagent/start`。未由本插件 `expectManaged` 预登记的 child 会创建 accounting-only observed lease：
+
+- 不占用 managed 并发槽位；
+- 不产生 AU 预约；
+- 从 child `assistant/message.usage` 记录真实加权 AU；
+- 在 `subagent/end` 标记 `observed_settled` 或 `observed_unknown`；
+- 重启时 active observed 转为 `observed_unknown`。
+
+这提高“计账覆盖”，但不等于对所有入口执行硬预算或并发强制。
 
 ## 安全/边界
 

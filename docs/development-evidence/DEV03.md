@@ -13,6 +13,9 @@
 - 设置页真实保存：revision `0` → `1`，写入测试 profile `cordis.patch.yml`。
 - 三档 + worker preset 出现在 Agent presets → CUSTOM。
 - 新建 Session 显示「经济」preset。
+- 第二轮最终 bundle 再次启动成功；Settings 页面可读，三档 AU 与角色矩阵正常。
+- 新增 `team_agency` 已随 host bundle 注册；未在装有 Agency 的 profile 发起真实调用。
+- 新增 observed usage 与文件锁由 37 项离线测试覆盖；真实 Team Presets 互通仍未编译/运行。
 
 ## 未完成
 

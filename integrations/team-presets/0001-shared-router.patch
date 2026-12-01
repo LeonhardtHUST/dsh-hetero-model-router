@@ -1,0 +1,116 @@
+diff --git a/src/application.ts b/src/application.ts
+index 9e3dedf..9d2aa97 100644
+--- a/src/application.ts
++++ b/src/application.ts
+@@ -185,6 +185,60 @@ export function memberRouteOptions(preset: TeamAgentPreset): RouteOptions | unde
+   }
+ }
+ 
++/**
++ * Resolve a member route through the optional shared heterogeneous router.
++ * The shared service performs live capability and Host-allowlist checks; this
++ * adapter only translates the member's route and binding mode.
++ * @param ctx - Team Presets plugin context.
++ * @param caller - Session agent that will own the member.
++ * @param team - Team whose policy namespace the member belongs to.
++ * @param member - frozen or stored member definition selected for this spawn.
++ * @returns the exact route to freeze, or undefined to inherit the Session route.
++ */
++async function sharedMemberRouteOptions(
++  ctx: Context,
++  caller: Agent,
++  team: TeamPreset,
++  member: TeamAgentPreset,
++  signal?: AbortSignal,
++): Promise<RouteOptions | undefined> {
++  const router = ctx.get('heteroModelRouter', false) as {
++    resolveTeamPresetMember?: (request: {
++      teamId: string
++      memberId?: string
++      memberName?: string
++      binding: 'fixed' | 'inherit' | 'policy'
++      requestedRoute?: { provider: string; model: string; reasoningEffort: string }
++      parentAgent: Agent
++      signal?: AbortSignal
++    }) => Promise<{ route: { provider: string; model: string; reasoningEffort: string } }>
++  } | undefined
++  if (router?.resolveTeamPresetMember === undefined) return memberRouteOptions(member)
++  const configured = memberRouteOptions(member)
++  const binding = member.routingMode ?? (configured === undefined ? 'inherit' : 'fixed')
++  const requestedRoute = configured?.provider === undefined || configured.model === undefined
++    ? undefined
++    : {
++        provider: configured.provider,
++        model: configured.model,
++        reasoningEffort: configured.reasoningEffort === undefined ? '' : String(configured.reasoningEffort),
++      }
++  const decision = await router.resolveTeamPresetMember({
++    teamId: team.id,
++    ...member.id === undefined ? {} : { memberId: member.id },
++    ...member.name.trim() === '' ? {} : { memberName: member.name },
++    binding,
++    ...requestedRoute === undefined ? {} : { requestedRoute },
++    parentAgent: caller,
++    signal,
++  })
++  return {
++    provider: decision.route.provider,
++    model: decision.route.model,
++    ...decision.route.reasoningEffort === '' ? {} : { reasoningEffort: ReasoningEffortId(decision.route.reasoningEffort) },
++  }
++}
++
+ /**
+  * Register one slot's tool scope on one Session.
+  * Invalid tool names reject application instead of granting unrestricted access.
+@@ -473,7 +527,7 @@ function registerMemberTool(
+           // during this task applies to the next member it summons. It is then
+           // verified against the live registry before any durable intent, so an
+           // unusable route cannot fail inside the member's first turn.
+-          const route = memberRouteOptions(routedMember(member, stored()))
++          const route = await sharedMemberRouteOptions(ctx, caller, team, routedMember(member, stored()), exec.signal)
+           const unusableRoute = await routeRefusal(ctx, route)
+           if (unusableRoute !== undefined) throw new Error(unusableRoute)
+           // Settings can change while the route check awaits, so the depth cap is
+diff --git a/src/config.ts b/src/config.ts
+index 9a65a94..3360477 100644
+--- a/src/config.ts
++++ b/src/config.ts
+@@ -34,6 +34,7 @@ const memberSchema = z.object({
+   provider: z.string().default(''),
+   model: z.string().default(''),
+   reasoningEffort: z.string().default(''),
++  routingMode: z.union(['fixed', 'inherit', 'policy']),
+ })
+ 
+ /**
+diff --git a/src/presets.ts b/src/presets.ts
+index 79954a6..d094540 100644
+--- a/src/presets.ts
++++ b/src/presets.ts
+@@ -225,7 +225,7 @@ export function definitionFingerprint(team: TeamPreset): string {
+     name: team.name,
+     description: team.description,
+     captain: slotDefinition(team.captain),
+-    members: team.members.map(member => ({ ...slotDefinition(member), ...member.id === undefined ? {} : { id: member.id } })),
++    members: team.members.map(member => ({ ...slotDefinition(member), ...member.id === undefined ? {} : { id: member.id }, ...member.routingMode === undefined ? {} : { routingMode: member.routingMode } })),
+   })
+ }
+ 
+diff --git a/src/types.ts b/src/types.ts
+index 201b228..fabfbb1 100644
+--- a/src/types.ts
++++ b/src/types.ts
+@@ -45,6 +45,12 @@ export type TeamAgentPreset = TeamSlotPreset & {
+   model: string
+   /** Adapter-owned reasoning effort; empty keeps the model default. */
+   reasoningEffort: string
++  /**
++   * Optional shared-router binding: fixed keeps provider/model/effort, inherit
++   * follows the Session route, policy asks the Host heterogeneous router for an
++   * exact role route. Omitted preserves the legacy fixed-or-inherit behaviour.
++   */
++  routingMode?: 'fixed' | 'inherit' | 'policy'
+ }
+ 
+ /** One reusable Team preset. */

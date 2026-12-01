@@ -164,3 +164,128 @@ test('unknown lease ids and invalid transitions stay explicit conflicts', async 
     error => error.code === 'TEAM_LEDGER_CONFLICT',
   )
 })
+
+
+test('batch slotCount reserves every child slot atomically', async () => {
+  const ledger = new BudgetLedger(new MemoryLedgerStore())
+  const batch = await ledger.reserve(reserveInput('batch', { predictedAU: 2, slotCount: 2, budgetAU: 100, maxActiveChildren: 3 }))
+  assert.equal(batch.snapshot.activeChildren, 2)
+  await assert.rejects(
+    ledger.reserve(reserveInput('batch-2', { predictedAU: 2, slotCount: 2, budgetAU: 100, maxActiveChildren: 3 })),
+    error => error.code === 'TEAM_CAPACITY_EXHAUSTED',
+  )
+  await ledger.settle(batch.lease.leaseId)
+  const snapshot = await ledger.snapshot('root-1')
+  assert.equal(snapshot.activeChildren, 0)
+  assert.equal(snapshot.leases[0].slotCount, 2)
+})
+
+test('observed runs account usage without claiming a managed reservation', async () => {
+  const ledger = new BudgetLedger(new MemoryLedgerStore())
+  const observed = await ledger.startObserved({
+    rootTaskId: 'root-obs',
+    sessionId: 'root-obs',
+    childSessionId: 'child-obs',
+    budgetAU: 100,
+    maxActiveChildren: 3,
+    policyRevision: 1,
+    costModelVersion: 'au-v1-prior-2026-12-01',
+  })
+  let snapshot = await ledger.snapshot('root-obs')
+  assert.equal(snapshot.activeChildren, 0)
+  assert.equal(snapshot.activeObservedChildren, 1)
+  assert.equal(snapshot.reservedAU, 0)
+  const measurement = measureUsageAU({
+    inputTokens: 1000,
+    cacheReadTokens: 0,
+    cacheWriteTokens: 0,
+    outputTokens: 1000,
+  }, { modelWeight: 1 })
+  await ledger.recordUsage(observed.lease.leaseId, 'child-obs:assistant:1', measurement)
+  const settled = await ledger.endObserved(observed.lease.leaseId)
+  assert.equal(settled.lease.status, 'observed_settled')
+  assert.equal(settled.snapshot.observedSpentAU, 5)
+  assert.equal(settled.snapshot.activeObservedChildren, 0)
+  assert.equal(settled.snapshot.committedAU, 5)
+})
+
+test('incomplete observed usage increments the unknown-call counter', async () => {
+  const ledger = new BudgetLedger(new MemoryLedgerStore())
+  const observed = await ledger.startObserved({
+    rootTaskId: 'root-obs-2',
+    sessionId: 'root-obs-2',
+    childSessionId: 'child-obs-2',
+    budgetAU: 100,
+    maxActiveChildren: 3,
+    policyRevision: 1,
+    costModelVersion: 'au-v1-prior-2026-12-01',
+  })
+  await ledger.recordUsage(
+    observed.lease.leaseId,
+    'child-obs-2:assistant:1',
+    measureUsageAU({ inputTokens: 1000, outputTokens: 1000 }, { modelWeight: 1 }),
+  )
+  const settled = await ledger.endObserved(observed.lease.leaseId)
+  assert.equal(settled.lease.status, 'observed_unknown')
+  assert.equal(settled.snapshot.observedSpentAU, 5)
+  assert.equal(settled.snapshot.observedUnknownCalls, 1)
+})
+
+test('observed run IDs are idempotent', async () => {
+  const ledger = new BudgetLedger(new MemoryLedgerStore())
+  const input = {
+    rootTaskId: 'root-obs-3',
+    sessionId: 'root-obs-3',
+    childSessionId: 'child-obs-3',
+    budgetAU: 100,
+    maxActiveChildren: 3,
+    policyRevision: 1,
+    costModelVersion: 'au-v1-prior-2026-12-01',
+  }
+  const first = await ledger.startObserved(input)
+  const second = await ledger.startObserved(input)
+  assert.equal(second.reused, true)
+  assert.equal(second.lease.leaseId, first.lease.leaseId)
+  const snapshot = await ledger.snapshot('root-obs-3')
+  assert.equal(snapshot.leases.length, 1)
+})
+
+test('restart recovery finalizes observed runs as unknown calls', async () => {
+  const ledger = new BudgetLedger(new MemoryLedgerStore())
+  await ledger.startObserved({
+    rootTaskId: 'root-obs-4',
+    sessionId: 'root-obs-4',
+    childSessionId: 'child-obs-4',
+    budgetAU: 100,
+    maxActiveChildren: 3,
+    policyRevision: 1,
+    costModelVersion: 'au-v1-prior-2026-12-01',
+  })
+  const recovered = await ledger.recoverOrphans()
+  assert.equal(recovered.recovered, 1)
+  const snapshot = await ledger.snapshot('root-obs-4')
+  assert.equal(snapshot.observedUnknownCalls, 1)
+  assert.equal(snapshot.activeObservedChildren, 0)
+})
+
+
+test('two Host instances sharing a file ledger do not lose reservations', async () => {
+  const dir = await fsp.mkdtemp(join(tmpdir(), 'hetero-ledger-lock-'))
+  try {
+    const path = ledgerPath(dir)
+    const first = new BudgetLedger(new FileLedgerStore(path))
+    const second = new BudgetLedger(new FileLedgerStore(path))
+    await Promise.all([first.whenReady(), second.whenReady()])
+    const [a, b] = await Promise.all([
+      first.reserve(reserveInput('instance-a', { budgetAU: 1000, maxActiveChildren: 4 })),
+      second.reserve(reserveInput('instance-b', { budgetAU: 1000, maxActiveChildren: 4 })),
+    ])
+    assert.notEqual(a.lease.leaseId, b.lease.leaseId)
+    const reader = new BudgetLedger(new FileLedgerStore(path))
+    const snapshot = await reader.snapshot('root-1')
+    assert.equal(snapshot.leases.length, 2)
+    assert.equal(snapshot.reservedAU, 200)
+  } finally {
+    await fsp[String.fromCharCode(114, 109)](dir, { recursive: true, force: true })
+  }
+})

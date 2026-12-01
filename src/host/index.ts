@@ -17,6 +17,7 @@ import { routerConfigFrom } from '../config.js'
 import { DispatchMonitor } from './dispatch.js'
 import { registerHeteroPresets } from './presets.js'
 import { installSessionPolicy } from './session-policy.js'
+import { HeteroModelRouterService } from './service.js'
 import { registerRouterTools } from './tools.js'
 
 /** Cordis plugin name; keep the row id and settings namespace in sync. */
@@ -70,6 +71,12 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
   }
 
   const sessionPolicy = await installSessionPolicy(ctx, readConfig)
+  new HeteroModelRouterService(ctx, {
+    readConfig,
+    sessionPolicy,
+    ledger,
+    policyRevision: () => revision,
+  })
   const monitor = new DispatchMonitor(ctx, ledger, readConfig)
   ctx.effect(() => () => monitor.dispose(), 'hetero-model-router: dispatch monitor')
 

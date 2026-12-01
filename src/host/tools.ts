@@ -1,8 +1,8 @@
 /** Model-facing tools: team_routes, team_delegate and the auxiliary team_tier. */
 import type { Context } from '@deepseek-ai/cordis'
 import type { Agent } from '@deepseek-ai/dsh-agent'
-import { ReasoningEffortId } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+import { ReasoningEffortId, ToolCallId } from '@deepseek-ai/dsh-llm'
+import { SessionId } from '@deepseek-ai/dsh-session'
 import { delegationDepthOf } from '@deepseek-ai/dsh-subagent'
 import type {} from '@deepseek-ai/dsh-subagent'
 import { defineTool, type ToolDefinition } from '@deepseek-ai/dsh-tools'
@@ -12,13 +12,14 @@ import { type PluginConfig } from '../config.js'
 import {
   ROLE_IDS,
   RouterError,
+  buildAgencyTeamArguments,
   type RoleId,
   type Route,
   type RiskLevel,
   type TierId,
 } from '../policy.js'
 import { WORKER_PRESET_ID } from './presets.js'
-import { resolveCapabilities, resolveLiveDecision, resolveLiveRouteTable, routeErrorEnvelope } from './router.js'
+import { resolveCapabilities, resolveLiveDecision, resolveLiveRouteTable, resolveParentRoute, routeErrorEnvelope } from './router.js'
 import type { DispatchMonitor } from './dispatch.js'
 import type { SessionPolicyRuntime } from './session-policy.js'
 
@@ -63,9 +64,12 @@ function budgetObject(snapshot: LedgerSnapshot | undefined): Record<string, unkn
     spentAU: snapshot.spentAU,
     unknownAU: snapshot.unknownAU,
     reservedAU: snapshot.reservedAU,
+    observedSpentAU: snapshot.observedSpentAU,
+    observedUnknownCalls: snapshot.observedUnknownCalls,
     committedAU: snapshot.committedAU,
     remainingAU: snapshot.remainingAU,
     activeChildren: snapshot.activeChildren,
+    activeObservedChildren: snapshot.activeObservedChildren,
     maxActiveChildren: snapshot.maxActiveChildren,
   }
 }
@@ -150,9 +154,12 @@ const ROUTE_TABLE_OUTPUT = {
         spentAU: { type: 'number', required: true },
         unknownAU: { type: 'number', required: true },
         reservedAU: { type: 'number', required: true },
+        observedSpentAU: { type: 'number', required: true },
+        observedUnknownCalls: { type: 'number', required: true },
         committedAU: { type: 'number', required: true },
         remainingAU: { type: 'number', required: true },
         activeChildren: { type: 'number', required: true },
+        activeObservedChildren: { type: 'number', required: true },
         maxActiveChildren: { type: 'number', required: true },
       },
     },
@@ -203,9 +210,65 @@ const DELEGATE_OUTPUT = {
         spentAU: { type: 'number', required: true },
         unknownAU: { type: 'number', required: true },
         reservedAU: { type: 'number', required: true },
+        observedSpentAU: { type: 'number', required: true },
+        observedUnknownCalls: { type: 'number', required: true },
         committedAU: { type: 'number', required: true },
         remainingAU: { type: 'number', required: true },
         activeChildren: { type: 'number', required: true },
+        activeObservedChildren: { type: 'number', required: true },
+        maxActiveChildren: { type: 'number', required: true },
+      },
+    },
+    note: { type: 'string', required: true },
+  },
+} as const
+
+const AGENCY_OUTPUT = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    kind: { type: 'string', required: true },
+    leaseId: { type: 'string', required: true },
+    dispatchId: { type: 'string', required: true },
+    team: { type: 'string', required: true },
+    report: { type: 'string', required: true },
+    assignments: {
+      type: 'array',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        properties: {
+          expert: { type: 'string', required: true },
+          role: { type: 'string', required: true },
+          route: {
+            type: 'object',
+            additionalProperties: false,
+            properties: {
+              provider: { type: 'string', required: true },
+              model: { type: 'string', required: true },
+              reasoningEffort: { type: 'string', required: true },
+            },
+          },
+          predictedAU: { type: 'number', required: true },
+        },
+      },
+    },
+    predictedAU: { type: 'number', required: true },
+    slotCount: { type: 'number', required: true },
+    budget: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        budgetAU: { type: 'number', required: true },
+        spentAU: { type: 'number', required: true },
+        unknownAU: { type: 'number', required: true },
+        reservedAU: { type: 'number', required: true },
+        observedSpentAU: { type: 'number', required: true },
+        observedUnknownCalls: { type: 'number', required: true },
+        committedAU: { type: 'number', required: true },
+        remainingAU: { type: 'number', required: true },
+        activeChildren: { type: 'number', required: true },
+        activeObservedChildren: { type: 'number', required: true },
         maxActiveChildren: { type: 'number', required: true },
       },
     },
@@ -468,6 +531,8 @@ export async function registerRouterTools(deps: RouterToolDeps): Promise<() => v
         throw new RouterError('TEAM_CONFIG_INVALID', `subagent provider "${provider.name}" cannot enforce maxDepth`)
       }
       const childName = validateChildName(args.name)
+      const childId = SessionId(randomUUID())
+      deps.monitor.expectManaged(String(childId), reservation.lease)
       let activationStarted = false
       try {
         exec.signal.throwIfAborted()
@@ -477,6 +542,7 @@ export async function registerRouterTools(deps: RouterToolDeps): Promise<() => v
           ...childName === undefined ? {} : { name: childName },
           prompt: [{ type: 'text', text: args.task }],
           parent: agent,
+          childId,
           agentPreset: WORKER_PRESET_ID,
           agentOptions: {
             provider: decision.route.provider,
@@ -514,6 +580,7 @@ export async function registerRouterTools(deps: RouterToolDeps): Promise<() => v
         if (activationStarted) {
           deps.monitor.settleNow(reservation.lease.leaseId)
         } else {
+          deps.monitor.forgetManaged(String(childId))
           await deps.ledger.cancel(reservation.lease.leaseId, 'start-activation-failed').catch(() => {})
         }
         if (error instanceof RouterError) throw error
@@ -526,6 +593,180 @@ export async function registerRouterTools(deps: RouterToolDeps): Promise<() => v
     },
   })
   definitions.push(delegateTool)
+
+  const agencyTool = defineTool({
+    name: 'team_agency',
+    description: 'Route and invoke an existing Agency `summon_expert_team` through the official DSH tool pipeline. '
+      + 'The wrapper resolves one heterogeneous role route per expert, reserves the batch budget and child slots, '
+      + 'adds full `member_models`, then calls the original tool. It cannot run when the original tool is hidden, and it refuses recursion from subagents.',
+    parameters: {
+      team: { type: 'string', required: true, description: 'Agency team stable id or full name.' },
+      task: { type: 'string', required: true, description: 'Complete team brief, including constraints and file paths.' },
+      assignments: {
+        type: 'array',
+        description: 'One heterogeneous role assignment per expert whose route this wrapper should control.',
+        items: {
+          type: 'object',
+          additionalProperties: false,
+          properties: {
+            expert: { type: 'string', required: true, description: 'Agency expert slug or display name.' },
+            role: { type: 'string', required: true, enum: [...ROLE_IDS], description: 'Policy role used to choose lane and effort.' },
+            risk: { type: 'string', enum: ['normal', 'high', 'critical'], description: 'Risk for review escalation.' },
+          },
+        },
+      },
+    },
+    output: {
+      schema: AGENCY_OUTPUT as any,
+      render: (_args, value) => [{ type: 'text', text: String((value as { report?: string }).report ?? '') }],
+      presentationMeta: () => ({ kind: 'agency-dispatch' }),
+    },
+    isConcurrencySafe: () => false,
+    async execute(rawArgs, exec) {
+      const agent = assertAgent(exec.agent)
+      if (agent.session.header.origin === 'subagent' || delegationDepthOf(agent) > 0) {
+        throw new RouterError('TEAM_CONFIG_INVALID', 'team_agency is only available to a root Session; experts cannot recursively invoke it')
+      }
+      const args = rawArgs as {
+        team: string
+        task: string
+        assignments: readonly { expert: string; role: RoleId; risk?: RiskLevel }[]
+      }
+      if (!Array.isArray(args.assignments) || args.assignments.length === 0) {
+        throw new RouterError('TEAM_CONFIG_INVALID', 'assignments must contain at least one expert route')
+      }
+      const seen = new Set<string>()
+      for (const assignment of args.assignments) {
+        if (typeof assignment.expert !== 'string' || assignment.expert.trim() === '') {
+          throw new RouterError('TEAM_CONFIG_INVALID', 'every Agency assignment needs a non-empty expert slug or name')
+        }
+        if (seen.has(assignment.expert)) throw new RouterError('TEAM_CONFIG_INVALID', `Agency assignment repeats expert "${assignment.expert}"`)
+        seen.add(assignment.expert)
+      }
+      if (ctx.tools.executable('summon_expert_team', agent, exec.toolSet) === undefined) {
+        throw new RouterError('TEAM_CONFIG_INVALID', 'Agency `summon_expert_team` is not visible in this step; load the Agency plugin or keep the tool in the active tool set')
+      }
+      const config = deps.readConfig()
+      const tierState = deps.sessionPolicy.tierFor(agent)
+      const maxChildren = config.tiers[tierState.tier].maxActiveChildren
+      if (args.assignments.length > maxChildren) {
+        throw new RouterError(
+          'TEAM_CAPACITY_EXHAUSTED',
+          `tier "${tierState.tier}" allows ${String(maxChildren)} active child slots but this Agency batch needs ${String(args.assignments.length)}`,
+        )
+      }
+      const routerConfig = {
+        slots: config.slots,
+        tiers: config.tiers,
+        costModel: config.costModel,
+        roleWorkloads: config.roleWorkloads,
+      }
+      const capabilities = await resolveCapabilities(ctx, routerConfig, exec.signal)
+      const parentRoute = await resolveParentRoute(ctx, agent, exec.signal)
+      const decisions = []
+      for (const assignment of args.assignments) {
+        const decision = await resolveLiveDecision({
+          ctx,
+          config: routerConfig,
+          capabilities: capabilities.catalog,
+          agent,
+          hostPolicyHandle: deps.sessionPolicy.hostPolicyProjection,
+          tierId: tierState.tier,
+          role: assignment.role,
+          risk: assignment.risk,
+          policyRevision: deps.policyRevision(),
+          signal: exec.signal,
+          parentRoute,
+        })
+        decisions.push({
+          expertSlug: assignment.expert,
+          route: decision.route,
+          predictedAU: decision.predictedAU,
+        })
+      }
+      const agencyArguments = buildAgencyTeamArguments({
+        team: args.team,
+        task: args.task,
+        decisions,
+      })
+      const predictedAU = decisions.reduce((sum, decision) => sum + decision.predictedAU, 0)
+      const rootTaskId = rootSessionIdOf(ctx, agent)
+      const dispatchId = `agency-${randomUUID()}`
+      const reservation = await deps.ledger.reserve({
+        idempotencyKey: `${rootTaskId}\u0000${String(exec.rootCallId)}\u0000${String(exec.callId)}`,
+        rootTaskId,
+        sessionId: String(agent.session.id),
+        dispatchId,
+        role: args.assignments[0]?.role ?? 'reviewer',
+        tier: tierState.tier,
+        policyRevision: deps.policyRevision(),
+        costModelVersion: config.costModel.version,
+        route: decisions[0]?.route ?? parentRoute,
+        predictedAU,
+        budgetAU: config.budget.rootBudgetAU,
+        maxActiveChildren: maxChildren,
+        slotCount: args.assignments.length,
+      })
+      if (reservation.reused) {
+        throw new RouterError('TEAM_LEDGER_CONFLICT', `Agency dispatch "${dispatchId}" reuses an existing reservation`)
+      }
+      const batchId = `agency-batch-${randomUUID()}`
+      deps.monitor.beginBatch({
+        batchId,
+        leaseId: reservation.lease.leaseId,
+        parentSessionId: String(agent.session.id),
+        expectedChildren: args.assignments.length,
+      })
+      try {
+        const nested = await ctx.tools.execute({
+          calls: [{
+            type: 'tool-call' as const,
+            id: ToolCallId(`agency-call-${randomUUID()}`),
+            name: 'summon_expert_team',
+            arguments: JSON.stringify(agencyArguments),
+          }],
+          signal: exec.signal,
+          agent,
+          toolSet: exec.toolSet,
+        })
+        const call = nested.results[0]
+        if (call === undefined) throw new Error('Agency tool returned no result')
+        if (call.result.isError) {
+          await deps.monitor.finishBatch(batchId, 'failure')
+          throw new RouterError('TEAM_CONFIG_INVALID', `Agency invocation failed: ${call.result.error.message}`)
+        }
+        await deps.monitor.finishBatch(batchId, 'success')
+        const value = call.result.value as { report?: unknown }
+        const report = typeof value.report === 'string' ? value.report : JSON.stringify(value)
+        return {
+          kind: 'agency-dispatch',
+          leaseId: reservation.lease.leaseId,
+          dispatchId,
+          team: args.team,
+          report,
+          assignments: decisions.map((decision, index) => ({
+            expert: decision.expertSlug,
+            role: args.assignments[index]?.role ?? 'reviewer',
+            route: routeObject(decision.route),
+            predictedAU: decision.predictedAU,
+          })),
+          predictedAU,
+          slotCount: args.assignments.length,
+          ...budgetObject(reservation.snapshot) === undefined ? {} : { budget: budgetObject(reservation.snapshot) },
+          note: 'Invoked through the official tool pipeline. Only supplies assigned member_models; unassigned team members keep Agency defaults.',
+        }
+      } catch (error) {
+        await deps.monitor.finishBatch(batchId, 'failure').catch(() => {})
+        if (error instanceof RouterError) throw error
+        throw new RouterError(
+          'TEAM_CONFIG_INVALID',
+          `Agency wrapper failed: ${error instanceof Error ? error.message : String(error)}`,
+          { cause: error },
+        )
+      }
+    },
+  })
+  definitions.push(agencyTool)
 
   const tierTool = defineTool({
     name: 'team_tier',

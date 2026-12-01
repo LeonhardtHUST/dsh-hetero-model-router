@@ -26,13 +26,18 @@
     "./config": {
       "types": "./lib/types/config.d.ts",
       "default": "./lib/config.js"
+    },
+    "./service": {
+      "types": "./lib/types/host/service.d.ts",
+      "default": "./lib/service.js"
     }
   },
   "files": [
     "lib",
     "cordis.patch.yml",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "integrations"
   ],
   "dsh": {
     "manifestVersion": 1,

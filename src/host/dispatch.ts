@@ -1,23 +1,76 @@
 /** Map native child sessions to ledger leases and measure their real token usage. */
 import type { Context } from '@deepseek-ai/cordis'
-import type { SubagentActivation, SubagentRunEndInfo } from '@deepseek-ai/dsh-subagent'
+import type { SubagentActivation, SubagentRunEndInfo, SubagentRunInfo } from '@deepseek-ai/dsh-subagent'
 import type {} from '@deepseek-ai/dsh-subagent'
+import type { Session } from '@deepseek-ai/dsh-session'
+import { SessionId } from '@deepseek-ai/dsh-session'
 import { measureUsageAU, type Route, type UsageSnapshot } from '../policy.js'
 import type { BudgetLedger, LeaseRecord } from '../ledger.js'
 import type { PluginConfig } from '../config.js'
 import { laneOf } from './router.js'
 
-interface TrackedDispatch {
+interface ManagedTrack {
   readonly leaseId: string
-  readonly childSessionId: string
-  readonly route: Route
+  readonly route: Route | null
 }
 
-/** Observe child session events and settle the matching dispatch exactly once. */
+interface ObservedTrack {
+  leaseId: string | null
+  ready: Promise<void>
+}
+
+interface BatchTrack {
+  readonly batchId: string
+  readonly leaseId: string
+  readonly parentSessionId: string
+  readonly expectedChildren: number
+  readonly started: Set<string>
+  readonly ended: Set<string>
+  closed: boolean
+  outcome: 'success' | 'failure' | null
+  settling: boolean
+}
+
+interface BatchStart {
+  readonly batchId: string
+  readonly leaseId: string
+  readonly parentSessionId: string
+  readonly expectedChildren: number
+}
+
+function routeFromSession(session: Session): Route | null {
+  const config = session.requestHeader()?.config
+  if (config?.provider === undefined || config.model === undefined) return null
+  return {
+    provider: config.provider,
+    model: config.model,
+    reasoningEffort: config.reasoningEffort === undefined ? '' : String(config.reasoningEffort),
+  }
+}
+
+function rootSessionIdOf(ctx: Context, sessionId: string): string {
+  let session = ctx.sessions.get(SessionId(sessionId))
+  const seen = new Set<string>()
+  while (session !== undefined && session.header.origin === 'subagent' && session.header.parentSession !== undefined) {
+    const parentId = String(session.header.parentSession)
+    if (seen.has(parentId)) break
+    seen.add(parentId)
+    const parent = ctx.sessions.get(session.header.parentSession)
+    if (parent === undefined) break
+    session = parent
+  }
+  return String(session?.id ?? sessionId)
+}
+
+/** Observe child session events and settle managed, batch and unmanaged runs. */
 export class DispatchMonitor {
-  private readonly tracked = new Map<string, TrackedDispatch>()
+  private readonly managed = new Map<string, ManagedTrack>()
+  private readonly observed = new Map<string, ObservedTrack>()
+  private readonly batches = new Map<string, BatchTrack>()
+  private readonly batchByChild = new Map<string, string>()
   private readonly disposeSession: () => void
-  private readonly disposeSubagent: () => void
+  private readonly disposeStart: () => void
+  private readonly disposeEnd: () => void
 
   constructor(
     private readonly ctx: Context,
@@ -25,50 +78,188 @@ export class DispatchMonitor {
     private readonly readConfig: () => PluginConfig,
   ) {
     this.disposeSession = ctx.on('session/event', (session, event) => {
-      if (event.type !== 'assistant/message') return
-      const tracked = this.tracked.get(String(session.id))
-      if (tracked === undefined || event.data.usage === undefined) return
-      const config = this.readConfig()
-      const lane = laneOf({
-        slots: config.slots,
-        tiers: config.tiers,
-        costModel: config.costModel,
-        roleWorkloads: config.roleWorkloads,
-      }, tracked.route)
-      const measurement = measureUsageAU(event.data.usage as UsageSnapshot, {
-        modelWeight: lane === null ? 1 : config.costModel.modelWeights[lane],
-        modelLane: lane,
-        costModelVersion: config.costModel.version,
-        tokenWeights: config.costModel.tokenWeights,
-      })
-      void this.ledger.recordUsage(
-        tracked.leaseId,
-        `assistant:${String(event.seq)}`,
-        measurement,
-      ).catch((error: unknown) => {
-        this.ctx.logger.warn('hetero-model-router: usage record failed: %s', error instanceof Error ? error.message : String(error))
-      })
+      if (event.type !== 'assistant/message' || event.data.usage === undefined) return
+      void this.handleUsage(session, event.seq, event.data.usage as UsageSnapshot)
     })
-    this.disposeSubagent = ctx.on('subagent/end', (info: SubagentRunEndInfo) => {
-      const tracked = this.tracked.get(String(info.id))
-      if (tracked === undefined) return
-      this.tracked.delete(String(info.id))
-      void this.ledger.settle(tracked.leaseId).catch((error: unknown) => {
+    this.disposeStart = ctx.on('subagent/start', (info: SubagentRunInfo) => {
+      void this.handleStart(info)
+    })
+    this.disposeEnd = ctx.on('subagent/end', (info: SubagentRunEndInfo) => {
+      void this.handleEnd(info)
+    })
+  }
+
+  private measurementFor(route: Route | null, usage: UsageSnapshot) {
+    const config = this.readConfig()
+    const routerConfig = {
+      slots: config.slots,
+      tiers: config.tiers,
+      costModel: config.costModel,
+      roleWorkloads: config.roleWorkloads,
+    }
+    const lane = route === null ? null : laneOf(routerConfig, route)
+    return measureUsageAU(usage, {
+      modelWeight: lane === null ? 1 : config.costModel.modelWeights[lane],
+      modelLane: lane,
+      costModelVersion: config.costModel.version,
+      tokenWeights: config.costModel.tokenWeights,
+    })
+  }
+
+  private async handleUsage(session: Session, sequence: unknown, usage: UsageSnapshot): Promise<void> {
+    const childId = String(session.id)
+    const managed = this.managed.get(childId)
+    const observed = this.observed.get(childId)
+    const batchId = this.batchByChild.get(childId)
+    if (managed === undefined && observed === undefined && batchId === undefined) return
+    if (observed !== undefined) {
+      await observed.ready
+    }
+    const batch = batchId === undefined ? undefined : this.batches.get(batchId)
+    const sessionRoute = routeFromSession(session)
+    if (observed !== undefined && observed.leaseId !== null && sessionRoute !== null) {
+      await this.ledger.setObservedRoute(observed.leaseId, sessionRoute).catch(() => {})
+    }
+    const route = managed?.route ?? sessionRoute
+    const leaseId = managed?.leaseId ?? observed?.leaseId ?? batch?.leaseId
+    if (leaseId === undefined) return
+    try {
+      await this.ledger.recordUsage(
+        leaseId,
+        `${childId}:assistant:${String(sequence)}`,
+        this.measurementFor(route, usage),
+      )
+    } catch (error) {
+      this.ctx.logger.warn('hetero-model-router: usage record failed: %s', error instanceof Error ? error.message : String(error))
+    }
+  }
+
+  private async handleStart(info: SubagentRunInfo): Promise<void> {
+    const childId = String(info.id)
+    if (this.managed.has(childId)) return
+    const parentSessionId = String(info.parentSessionId)
+    for (const batch of this.batches.values()) {
+      if (batch.closed || batch.parentSessionId !== parentSessionId || batch.started.size >= batch.expectedChildren) continue
+      batch.started.add(childId)
+      this.batchByChild.set(childId, batch.batchId)
+      return
+    }
+    if (this.observed.has(childId)) return
+    const config = this.readConfig()
+    const rootTaskId = rootSessionIdOf(this.ctx, parentSessionId)
+    const track: ObservedTrack = { leaseId: null, ready: Promise.resolve() }
+    this.observed.set(childId, track)
+    track.ready = this.ledger.startObserved({
+      rootTaskId,
+      sessionId: parentSessionId,
+      childSessionId: childId,
+      budgetAU: config.budget.rootBudgetAU,
+      maxActiveChildren: config.tiers[config.defaultTier].maxActiveChildren,
+      policyRevision: 0,
+      costModelVersion: config.costModel.version,
+    }).then((started) => {
+      track.leaseId = started.lease.leaseId
+    }, (error: unknown) => {
+      this.ctx.logger.warn('hetero-model-router: observed run could not be recorded: %s', error instanceof Error ? error.message : String(error))
+    })
+  }
+
+  private async handleEnd(info: SubagentRunEndInfo): Promise<void> {
+    const childId = String(info.id)
+    const managed = this.managed.get(childId)
+    if (managed !== undefined) {
+      this.managed.delete(childId)
+      await this.ledger.settle(managed.leaseId).catch((error: unknown) => {
         this.ctx.logger.warn('hetero-model-router: ledger settlement failed: %s', error instanceof Error ? error.message : String(error))
       })
+      return
+    }
+    const observed = this.observed.get(childId)
+    if (observed !== undefined) {
+      await observed.ready
+      this.observed.delete(childId)
+      if (observed.leaseId === null) return
+      await this.ledger.endObserved(observed.leaseId).catch((error: unknown) => {
+        this.ctx.logger.warn('hetero-model-router: observed settlement failed: %s', error instanceof Error ? error.message : String(error))
+      })
+      return
+    }
+    const batchId = this.batchByChild.get(childId)
+    if (batchId !== undefined) {
+      const batch = this.batches.get(batchId)
+      if (batch === undefined) return
+      batch.ended.add(childId)
+      await this.settleBatchIfReady(batch)
+    }
+  }
+
+  private async settleBatchIfReady(batch: BatchTrack): Promise<void> {
+    if (!batch.closed || batch.settling) return
+    if (batch.started.size === 0) {
+      batch.settling = true
+      this.batches.delete(batch.batchId)
+      if (batch.outcome === 'failure') {
+        await this.ledger.cancel(batch.leaseId, 'agency-not-started').catch(async () => {
+          await this.ledger.settle(batch.leaseId).catch(() => {})
+        })
+      } else {
+        await this.ledger.settle(batch.leaseId).catch((error: unknown) => {
+          this.ctx.logger.warn('hetero-model-router: agency batch settlement failed: %s', error instanceof Error ? error.message : String(error))
+        })
+      }
+      return
+    }
+    if (batch.started.size !== batch.ended.size) return
+    batch.settling = true
+    this.batches.delete(batch.batchId)
+    await this.ledger.settle(batch.leaseId).catch((error: unknown) => {
+      this.ctx.logger.warn('hetero-model-router: agency batch settlement failed: %s', error instanceof Error ? error.message : String(error))
     })
   }
 
-  /** Bind one started child to its lease before any child event can be missed. */
+  /** Register a lease before starting its child, so start events cannot race it. */
+  expectManaged(childId: string, lease: LeaseRecord): void {
+    this.managed.set(childId, { leaseId: lease.leaseId, route: lease.route === null ? null : { ...lease.route } })
+  }
+
+  /** Drop a pre-registration when startActivation rejected before publication. */
+  forgetManaged(childId: string): void {
+    this.managed.delete(childId)
+  }
+
+  /** Bind one started child to its managed lease. */
   track(activation: SubagentActivation, lease: LeaseRecord): void {
-    this.tracked.set(String(activation.childId), {
+    this.managed.set(String(activation.childId), {
       leaseId: lease.leaseId,
-      childSessionId: String(activation.childId),
-      route: { ...lease.route },
+      route: lease.route === null ? null : { ...lease.route },
     })
   }
 
-  /** Settle a failed child that never reached the run catalog. */
+  /** Start a fixed-slot batch used by an Agency wrapper around a native tool. */
+  beginBatch(input: BatchStart): void {
+    this.batches.set(input.batchId, {
+      ...input,
+      started: new Set(),
+      ended: new Set(),
+      closed: false,
+      outcome: null,
+      settling: false,
+    })
+  }
+
+  /**
+   * Stop accepting child starts for a batch. Managed child ends still settle
+   * the lease later; a batch that started nothing is cancelled or unknown.
+   */
+  finishBatch(batchId: string, outcome: 'success' | 'failure'): Promise<void> {
+    const batch = this.batches.get(batchId)
+    if (batch === undefined) return Promise.resolve()
+    batch.closed = true
+    batch.outcome = outcome
+    return this.settleBatchIfReady(batch)
+  }
+
+  /** Settle a failed managed child that never reached the run catalog. */
   settleNow(leaseId: string): void {
     void this.ledger.settle(leaseId).catch((error: unknown) => {
       this.ctx.logger.warn('hetero-model-router: ledger settlement failed: %s', error instanceof Error ? error.message : String(error))
@@ -77,7 +268,11 @@ export class DispatchMonitor {
 
   dispose(): void {
     this.disposeSession()
-    this.disposeSubagent()
-    this.tracked.clear()
+    this.disposeStart()
+    this.disposeEnd()
+    this.managed.clear()
+    this.observed.clear()
+    this.batches.clear()
+    this.batchByChild.clear()
   }
 }

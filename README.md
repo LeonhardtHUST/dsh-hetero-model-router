@@ -16,8 +16,11 @@
 - **设置页**：真实 `settings.section`，使用 `ctx.configForms` 的 revision 写入；编辑槽位、三档角色、预算和执行参数。
 - **Preset**：注册 `hetero-quality`、`hetero-default`、`hetero-economy` 与受限 `hetero-worker`。
 - **根模型默认**：仅在本插件管理的空白 Session 首次准备前，通过 `agent.model.select()` 应用档位根 route；不修改全局默认。
-- **Agency 参数桥**：`buildAgencyTeamArguments()` 生成 `member_models` 的完整三字段参数；未绕过原工具管道。
-- **30 项离线测试** 与静态打包门禁。
+- **Agency adapter**：`buildAgencyTeamArguments()` + `team_agency` wrapper，通过官方 `ctx.tools.execute` 管道调用原 `summon_expert_team`，并携带完整 `member_models`。
+- **共享 Host 服务**：`ctx.heteroModelRouter.resolveTeamPresetMember()` 供 Team Presets 创建前适配；附固定 commit 参考补丁。
+- **非受管理入口观测**：监听 `subagent/start` / `session/event` / `subagent/end`，把外部入口的真实 usage 记为 `observedSpentAU` / `observedUnknownCalls`，不伪造预算预约。
+- **跨进程账本锁**：同一 `ledger.json` 的 reload → mutate → save 由 5 秒获取 / 30 秒 stale 的 lockfile 串行化。
+- **37 项离线测试** 与静态打包门禁。
 
 ## 未验证 / 未实现
 
@@ -26,12 +29,12 @@
 | 安装 / 加载 / Settings / preset | **pass（隔离 profile）** | `dsh plugin add`、页面保存 revision 0→1、四个 hetero preset 可见 |
 | 真实 Codex / Flash 首请求 | not-run | 隔离 smoke profile 未安装 Codex/Flash provider；当前仅做源码与单元测试 |
 | 当前 Host 版本 | partial | 固定目标为 DSH `0.2.3-alpha.3`，本机实际为 `0.2.2-rc.5`；代码按实际版本类型构建 |
-| Team Presets 创建前 resolver | not-implemented | 当前提供纯 policy 与 route table；未打固定上游补丁/兼容 fork |
-| Agency 正式 wrapper | not-implemented | 仅提供 L1 参数桥；未强制覆盖原 summon 工具全部入口 |
+| Team Presets 创建前 resolver | partial | 共享 Host 服务 + 固定 0.3.6 参考补丁；未在完整 DSH checkout 编译或联合运行 |
+| Agency 正式 wrapper | partial | `team_agency` 通过官方工具管道调用原 `summon_expert_team`；未在装有 Agency 的真实 profile 首请求验证 |
 | Web 设置页运行态 | **pass（隔离 profile）** | 已点击打开、保存成功；见 `docs/development-evidence/` 截图 |
 | Desktop 设置页运行态 | not-run | 未执行 |
-| 全树预算硬上限 | partial | 覆盖本插件 `team_delegate` 管理的路径；外部 CLI/未接入入口不承诺硬上限 |
-| 跨进程账本互斥 | partial | 单 Host 进程内原子；多个 DSH 进程共享 `$DSH_HOME` 需要额外锁 |
+| 全树预算硬上限 | partial | `team_delegate`/`team_agency` 管理路径有预约；Team Presets、外部 CLI 等只做 observed 记账，不承诺硬上限 |
+| 跨进程账本互斥 | pass（文件锁） | 同机多进程共享 `$DSH_HOME` 已加 lockfile；网络文件系统语义仍需实测 |
 | 质量/AU 校准 | not-run | 所有系数均为 `prior-unvalidated`，不是价格或套餐倍率 |
 
 ## 安装（目标环境）
@@ -55,6 +58,7 @@ dsh plugin --profile web add ./dsh-hetero-model-router-0.1.0.tgz
 | `team_routes` | 读取当前/指定档位的根 route、四角色 route、规划 AU 与预算快照 |
 | `team_delegate` | 执行一次受管理的角色委派；参数 `role`、`task`、可选 `description`/`name`/`risk` |
 | `team_tier` | 辅助工具：切换当前根 Session 的档位，已有 child 保持启动快照 |
+| `team_agency` | 按 assignments 为 Agency 专家生成完整 `member_models`，原子预约批次槽位，并通过官方工具管道调用 `summon_expert_team` |
 
 Host 模型选择策略需允许团队所需精确 provider/model 对。若 Host 关闭或未记录 allowlist，插件只会允许父会话的精确 provider/model，并返回可操作错误，而不是绕过权限。
 
@@ -93,7 +97,7 @@ src/ledger.ts            根预算/并发预约与持久化
 src/host/                Config schema、投影、能力预检、工具、preset、监控
 src/client/              settings.section 页面
 scripts/                 构建、打包门禁、提交规则检查
-test/                    30 项离线行为测试
+test/                    37 项离线行为测试
 docs/devkit-v0.2.1/      原始开发指令包（只读输入）
 docs/development-evidence/ DEV01–DEV04 实际记录
 ```

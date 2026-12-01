@@ -1,6 +1,8 @@
 import { type Route, type RoleId, type TierId, type UsageMeasurement } from './policy.js';
 /** Lifecycle of one admitted delegation reservation. */
-export type LeaseStatus = 'starting' | 'admitted' | 'in_flight' | 'settled' | 'cancelled_before_dispatch' | 'usage_unknown';
+export type LeaseStatus = 'starting' | 'admitted' | 'in_flight' | 'settled' | 'cancelled_before_dispatch' | 'usage_unknown' | 'observed' | 'observed_settled' | 'observed_unknown';
+/** Whether a lease was reserved by this plugin or observed from another entry. */
+export type LeaseOrigin = 'managed' | 'observed';
 /** One measured attempt; repeated attempt ids are ignored for that lease. */
 export interface UsageAttemptRecord {
     readonly attemptId: string;
@@ -15,11 +17,14 @@ export interface LeaseRecord {
     readonly sessionId: string;
     readonly dispatchId: string;
     status: LeaseStatus;
-    readonly role: RoleId;
-    readonly tier: TierId;
+    origin: LeaseOrigin;
+    /** Managed concurrency slots reserved by this lease; observed leases use 1. */
+    slotCount: number;
+    readonly role: RoleId | 'observed';
+    readonly tier: TierId | 'observed';
     readonly policyRevision: number;
     readonly costModelVersion: string;
-    readonly route: Route;
+    route: Route | null;
     readonly predictedAU: number;
     reservedAU: number;
     readonly createdAt: number;
@@ -41,6 +46,10 @@ export interface RootLedger {
     spentAU: number;
     unknownAU: number;
     reservedAU: number;
+    /** Actual AU measured from child runs this plugin did not reserve itself. */
+    observedSpentAU: number;
+    /** Observed runs that ended without complete usage accounting. */
+    observedUnknownCalls: number;
     readonly createdAt: number;
     updatedAt: number;
     leases: Record<string, LeaseRecord>;
@@ -52,6 +61,8 @@ export interface LedgerState {
 export interface LedgerStore {
     load(): Promise<LedgerState>;
     save(state: LedgerState): Promise<void>;
+    /** Optional cross-instance lock covering reload + mutation + save. */
+    lock?(): Promise<() => Promise<void>>;
 }
 /** In-memory store for tests and headless embedding. */
 export declare class MemoryLedgerStore implements LedgerStore {
@@ -64,6 +75,7 @@ export declare class FileLedgerStore implements LedgerStore {
     readonly path: string;
     constructor(path: string);
     load(): Promise<LedgerState>;
+    lock(): Promise<() => Promise<void>>;
     save(state: LedgerState): Promise<void>;
 }
 export interface ReserveLeaseInput {
@@ -79,6 +91,18 @@ export interface ReserveLeaseInput {
     readonly predictedAU: number;
     readonly budgetAU: number;
     readonly maxActiveChildren: number;
+    /** Number of managed child slots this lease occupies; defaults to 1. */
+    readonly slotCount?: number;
+    readonly now?: number;
+}
+export interface StartObservedInput {
+    readonly rootTaskId: string;
+    readonly sessionId: string;
+    readonly childSessionId: string;
+    readonly budgetAU: number;
+    readonly maxActiveChildren: number;
+    readonly policyRevision: number;
+    readonly costModelVersion: string;
     readonly now?: number;
 }
 export interface ReserveLeaseResult {
@@ -92,10 +116,13 @@ export interface LedgerSnapshot {
     readonly spentAU: number;
     readonly unknownAU: number;
     readonly reservedAU: number;
+    readonly observedSpentAU: number;
+    readonly observedUnknownCalls: number;
     readonly committedAU: number;
     readonly remainingAU: number;
     readonly maxActiveChildren: number;
     readonly activeChildren: number;
+    readonly activeObservedChildren: number;
     readonly policyRevision: number;
     readonly leases: readonly LeaseRecord[];
 }
@@ -114,10 +141,28 @@ export declare class BudgetLedger {
     private root;
     private ensureRoot;
     private activeChildren;
+    private activeObservedChildren;
     private committed;
     private snapshotOf;
     /** Reserve capacity and budget atomically, reusing an idempotent prior call. */
     reserve(input: ReserveLeaseInput): Promise<ReserveLeaseResult>;
+    /**
+     * Create an accounting-only record for a child started outside this plugin's
+     * managed tools. It reserves no AU and no concurrency slot because that
+     * entry already dispatched; it exists so real usage is still attributed to
+     * the root task and visible as observed coverage.
+     */
+    startObserved(input: StartObservedInput): Promise<{
+        lease: LeaseRecord;
+        reused: boolean;
+    }>;
+    /** Attach the first exact route observed for an accounting-only child. */
+    setObservedRoute(leaseId: string, route: Route, now?: number): Promise<LeaseRecord>;
+    /** Finalize an observed run without pretending it had a budget reservation. */
+    endObserved(leaseId: string, now?: number): Promise<{
+        lease: LeaseRecord;
+        snapshot: LedgerSnapshot;
+    }>;
     private findLease;
     /** Bind a successfully started activation to its reservation. */
     admit(leaseId: string, binding: {

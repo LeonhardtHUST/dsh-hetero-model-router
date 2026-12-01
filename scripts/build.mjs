@@ -44,6 +44,15 @@ await build({
 
 await build({
   ...common,
+  entryPoints: [join(root, 'src/host/service.ts')],
+  outfile: outfile('service.js'),
+  platform: 'node',
+  format: 'esm',
+  external: externalDsh,
+})
+
+await build({
+  ...common,
   entryPoints: [join(root, 'src/config.ts')],
   outfile: outfile('config.js'),
   platform: 'node',

@@ -64,8 +64,11 @@ AU_observed = Σ_j w_mj × (I_j + 0.1R_j + W_j + 4O_j) / 1000
 - `starting → admitted → in_flight → settled`
 - `starting → cancelled_before_dispatch`
 - `admitted/in_flight → usage_unknown`（重启或缺失 usage）
-- 预算余额 = `budgetAU - spentAU - unknownAU - reservedAU`。
+- 预算余额 = `budgetAU - spentAU - observedSpentAU - unknownAU - reservedAU`。
 - unknown 与 reserved 都保守占用预算；并发槽位在确认终态或 Host 重启孤儿对账后释放。
+- `observedSpentAU` 是其他入口（Team Presets、原 Agency 直接调用等）观测到的真实 usage；它没有对应预约。
+- `observedUnknownCalls` 统计没有完整 usage 的 observed child；它不伪造一个 AU 金额。
+- 批次 `slotCount` 表示一次预约占用的 managed child 槽位数；Agency batch 会一次性原子占用 N 个槽位。
 
 ## 校准计划
 

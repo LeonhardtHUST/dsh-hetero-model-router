@@ -62,6 +62,14 @@ dsh web: http://127.0.0.1:42059/?token=<redacted>
   - 异构工作单元 → `hetero-worker`
 - 将「经济」设为新任务默认并新建 Session 后，composer 显示「经济」。
 
+## 第二轮 smoke（适配器/账本补丁后）
+
+- 37/37 离线测试通过。
+- Host bundle 约 840.7 KiB，client bundle 约 123.3 KiB。
+- 重新打包并 `remove`/`add` 到同一隔离 profile 后，web 服务再次启动成功。
+- Settings dialog 仍可读：三档 AU 614 / 291.25 / 136，两组槽位和角色矩阵正常。
+- 启动成功只证明加载与 schema 注册；`team_agency` 的真实 nested call 仍需装好 Agency 的 profile。
+
 ## 限制
 
 隔离 profile 没有 Codex/Flash provider，也没有 Host model-selection allowlist。root model default 与真实 child 请求保持 not-run。

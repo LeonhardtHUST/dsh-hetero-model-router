@@ -25,16 +25,18 @@
 | `ctx.sessionProjections.register` | tier、Host allowlist、model selection | F（本机源码） |
 | `ctx.llm.resolveModelInfo` / `resolveCallConfig` | exact route、effort、adapter 默认 | F（本机源码），V 未真实模型 |
 | `ctx.subagents.startActivation` | 原生 managed child | F（本机源码），V 未真实 spawn（smoke profile 未装 provider） |
+| `ctx.tools.execute` | Agency 官方工具管道 wrapper | F（本机源码），V 未在装有 Agency 的 profile 调用 |
 | `agent.model.select` | session 根模型选择 | F（本机源码），V 未首请求验证；smoke 中缺 provider，记录为未解析 |
+| `ctx.heteroModelRouter` | Team Presets 路由服务 | D；参考补丁已生成，未在完整 DSH checkout 编译 |
 | `session.append` | tier 事件 | F（本机源码） |
 
 ## 未覆盖入口
 
-- 原始 `subagent`、`subagent_fork`、`workflow` 等 DSH 工具不在本插件预算/路由内。
-- Team Presets 的成员创建代码未被 patch；当前只有纯 policy 供 adapter 使用。
-- Agency 原 summons 未被 wrapper 拦截；L1 只生成参数，不能保证所有入口都经过 reserve/settle。
+- 原始 `subagent`、`subagent_fork`、`workflow` 等 DSH 工具不在本插件预算/路由内；其 child 可被 observed 记账，但没有预约/硬上限。
+- Team Presets 的成员创建代码已有固定 0.3.6 参考补丁，但未编译/联合运行；当前原版插件仍按自身 route 工作。
+- `team_agency` 只保护它自己的 wrapper 调用；如果主模型直接调用原 `summon_expert_team`，该路径仍只做 observed 记账，不能保证预算/槽位强制。
 - 外部 CLI、脚本、SDK 直接发出的模型请求不在受管理调用树内。
-- 多 DSH 进程共享同一 `$DSH_HOME` 时，账本没有跨进程文件锁。
+- 多 DSH 进程共享同一 `$DSH_HOME` 时已加 lockfile；网络文件系统/NFS 语义尚未实测。
 
 ## 声明规则
 

@@ -31,6 +31,8 @@ for (const file of [
   'lib/policy.js',
   'lib/ledger.js',
   'lib/config.js',
+  'lib/service.js',
+  'integrations/team-presets/0001-shared-router.patch',
   'lib/types/host/index.d.ts',
   'lib/types/client/index.d.ts',
   'README.md',
@@ -48,7 +50,7 @@ const host = await text('lib/index.js')
 const client = await text('lib/client.js')
 const patch = await text('cordis.patch.yml')
 if (!host.includes('hetero-model-router')) failures.push('host bundle does not name the plugin')
-if (!host.includes('team_delegate') || !host.includes('team_routes')) failures.push('host bundle lacks the two required tools')
+if (!host.includes('team_delegate') || !host.includes('team_routes') || !host.includes('team_agency')) failures.push('host bundle lacks one of the required/adapted tools')
 if (!client.startsWith('window.__ModuleLoader__.load(')) failures.push('client bundle is not a DSH module-loader payload')
 if (!client.includes('settings.section')) failures.push('client bundle does not register settings.section')
 if (!patch.includes('id: hetero-model-router')) failures.push('cordis patch lacks the host row')
@@ -60,7 +62,7 @@ for (const [file, body] of [['lib/index.js', host], ['lib/client.js', client]]) 
   }
 }
 
-for (const file of ['lib/index.js', 'lib/client.js', 'lib/policy.js', 'lib/ledger.js', 'lib/config.js']) {
+for (const file of ['lib/index.js', 'lib/client.js', 'lib/policy.js', 'lib/ledger.js', 'lib/config.js', 'lib/service.js']) {
   const result = spawnSync(process.execPath, ['--check', join(root, file)], { encoding: 'utf8' })
   if (result.status !== 0) failures.push(`${file} fails node --check: ${result.stderr.trim()}`)
 }
