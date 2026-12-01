@@ -180,7 +180,14 @@ export async function resolveLiveRouteTable(input: {
   readonly policyRevision: number
   readonly signal?: AbortSignal
 }): Promise<RouteTable> {
-  const parentRoute = await resolveParentRoute(input.ctx, input.agent, input.signal)
+  let parentRoute: Route | undefined
+  try {
+    parentRoute = await resolveParentRoute(input.ctx, input.agent, input.signal)
+  } catch {
+    // Per-role diagnostics below distinguish an inherit/parent-only refusal
+    // from an otherwise valid policy route.
+    parentRoute = undefined
+  }
   return routeTable({
     config: input.config,
     tierId: input.tierId,

@@ -142,6 +142,7 @@ export declare class BudgetLedger {
     private ensureRoot;
     private activeChildren;
     private activeObservedChildren;
+    private observedKnownAU;
     private committed;
     private snapshotOf;
     /** Reserve capacity and budget atomically, reusing an idempotent prior call. */

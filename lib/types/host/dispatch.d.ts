@@ -2,7 +2,7 @@
 import type { Context } from '@deepseek-ai/cordis';
 import type { SubagentActivation } from '@deepseek-ai/dsh-subagent';
 import type { BudgetLedger, LeaseRecord } from '../ledger.js';
-import type { PluginConfig } from '../config.js';
+import { type PluginConfig } from '../config.js';
 interface BatchStart {
     readonly batchId: string;
     readonly leaseId: string;
@@ -16,16 +16,20 @@ export declare class DispatchMonitor {
     private readonly readConfig;
     private readonly managed;
     private readonly observed;
+    private readonly rootObserved;
     private readonly batches;
     private readonly batchByChild;
     private readonly disposeSession;
     private readonly disposeStart;
     private readonly disposeEnd;
+    private readonly disposeDisposed;
     constructor(ctx: Context, ledger: BudgetLedger, readConfig: () => PluginConfig);
+    private newObservedTrack;
     private measurementFor;
     private handleUsage;
     private handleStart;
     private handleEnd;
+    private handleDisposed;
     private settleBatchIfReady;
     /** Register a lease before starting its child, so start events cannot race it. */
     expectManaged(childId: string, lease: LeaseRecord): void;

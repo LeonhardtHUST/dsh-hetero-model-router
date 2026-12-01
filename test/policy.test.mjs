@@ -297,3 +297,21 @@ test('configuration validation rejects impossible concurrency and shares', () =>
   config.tiers.quality.maxActiveChildren = 0
   assert.throws(() => validateRouterConfig(config), error => error instanceof RouterError && error.code === 'TEAM_CONFIG_INVALID')
 })
+
+
+test('route table returns per-role diagnostics instead of failing the whole table', () => {
+  const table = routeTable({
+    config: DEFAULT_ROUTER_CONFIG,
+    tierId: 'quality',
+    capabilities: capabilitiesFor(),
+    hostPolicy: { mode: 'allowlist', routes: [{ provider: 'dsh-opencode-go', model: 'deepseek-v4.1-flash' }] },
+    parentRoute,
+    policyRevision: 9,
+  })
+  const scout = table.roles.find(row => row.role === 'scout')
+  const builder = table.roles.find(row => row.role === 'builder')
+  assert.equal(scout.error, null)
+  assert.equal(scout.route.provider, 'dsh-opencode-go')
+  assert.equal(builder.route, null)
+  assert.equal(builder.error.code, 'TEAM_HOST_ROUTE_DENIED')
+})

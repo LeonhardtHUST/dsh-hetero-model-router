@@ -6,7 +6,7 @@ import type { Session } from '@deepseek-ai/dsh-session'
 import { SessionId } from '@deepseek-ai/dsh-session'
 import { measureUsageAU, type Route, type UsageSnapshot } from '../policy.js'
 import type { BudgetLedger, LeaseRecord } from '../ledger.js'
-import type { PluginConfig } from '../config.js'
+import { tierFromPresetId, type PluginConfig } from '../config.js'
 import { laneOf } from './router.js'
 
 interface ManagedTrack {
@@ -66,11 +66,13 @@ function rootSessionIdOf(ctx: Context, sessionId: string): string {
 export class DispatchMonitor {
   private readonly managed = new Map<string, ManagedTrack>()
   private readonly observed = new Map<string, ObservedTrack>()
+  private readonly rootObserved = new Map<string, ObservedTrack>()
   private readonly batches = new Map<string, BatchTrack>()
   private readonly batchByChild = new Map<string, string>()
   private readonly disposeSession: () => void
   private readonly disposeStart: () => void
   private readonly disposeEnd: () => void
+  private readonly disposeDisposed: () => void
 
   constructor(
     private readonly ctx: Context,
@@ -87,6 +89,32 @@ export class DispatchMonitor {
     this.disposeEnd = ctx.on('subagent/end', (info: SubagentRunEndInfo) => {
       void this.handleEnd(info)
     })
+    this.disposeDisposed = ctx.on('session/disposed', (session: Session) => {
+      void this.handleDisposed(session)
+    })
+  }
+
+  private newObservedTrack(input: {
+    rootTaskId: string
+    sessionId: string
+    childSessionId: string
+  }): ObservedTrack {
+    const config = this.readConfig()
+    const track: ObservedTrack = { leaseId: null, ready: Promise.resolve() }
+    track.ready = this.ledger.startObserved({
+      rootTaskId: input.rootTaskId,
+      sessionId: input.sessionId,
+      childSessionId: input.childSessionId,
+      budgetAU: config.budget.rootBudgetAU,
+      maxActiveChildren: Math.max(...Object.values(config.tiers).map(tier => tier.maxActiveChildren)),
+      policyRevision: 0,
+      costModelVersion: config.costModel.version,
+    }).then((started) => {
+      track.leaseId = started.lease.leaseId
+    }, (error: unknown) => {
+      this.ctx.logger.warn('hetero-model-router: observed run could not be recorded: %s', error instanceof Error ? error.message : String(error))
+    })
+    return track
   }
 
   private measurementFor(route: Route | null, usage: UsageSnapshot) {
@@ -109,8 +137,22 @@ export class DispatchMonitor {
   private async handleUsage(session: Session, sequence: unknown, usage: UsageSnapshot): Promise<void> {
     const childId = String(session.id)
     const managed = this.managed.get(childId)
-    const observed = this.observed.get(childId)
+    let observed = this.observed.get(childId)
     const batchId = this.batchByChild.get(childId)
+    if (managed === undefined && observed === undefined && batchId === undefined && session.header.origin !== 'subagent') {
+      const preset = this.ctx.agentPresets.presetForSession(session) ?? session.header.agentPreset
+      if (tierFromPresetId(preset) !== undefined) {
+        observed = this.rootObserved.get(childId)
+        if (observed === undefined) {
+          observed = this.newObservedTrack({
+            rootTaskId: childId,
+            sessionId: childId,
+            childSessionId: `root:${childId}`,
+          })
+          this.rootObserved.set(childId, observed)
+        }
+      }
+    }
     if (managed === undefined && observed === undefined && batchId === undefined) return
     if (observed !== undefined) {
       await observed.ready
@@ -122,7 +164,7 @@ export class DispatchMonitor {
     }
     const route = managed?.route ?? sessionRoute
     const leaseId = managed?.leaseId ?? observed?.leaseId ?? batch?.leaseId
-    if (leaseId === undefined) return
+    if (leaseId === undefined || leaseId === null) return
     try {
       await this.ledger.recordUsage(
         leaseId,
@@ -145,23 +187,11 @@ export class DispatchMonitor {
       return
     }
     if (this.observed.has(childId)) return
-    const config = this.readConfig()
-    const rootTaskId = rootSessionIdOf(this.ctx, parentSessionId)
-    const track: ObservedTrack = { leaseId: null, ready: Promise.resolve() }
-    this.observed.set(childId, track)
-    track.ready = this.ledger.startObserved({
-      rootTaskId,
+    this.observed.set(childId, this.newObservedTrack({
+      rootTaskId: rootSessionIdOf(this.ctx, parentSessionId),
       sessionId: parentSessionId,
       childSessionId: childId,
-      budgetAU: config.budget.rootBudgetAU,
-      maxActiveChildren: config.tiers[config.defaultTier].maxActiveChildren,
-      policyRevision: 0,
-      costModelVersion: config.costModel.version,
-    }).then((started) => {
-      track.leaseId = started.lease.leaseId
-    }, (error: unknown) => {
-      this.ctx.logger.warn('hetero-model-router: observed run could not be recorded: %s', error instanceof Error ? error.message : String(error))
-    })
+    }))
   }
 
   private async handleEnd(info: SubagentRunEndInfo): Promise<void> {
@@ -190,6 +220,30 @@ export class DispatchMonitor {
       if (batch === undefined) return
       batch.ended.add(childId)
       await this.settleBatchIfReady(batch)
+    }
+  }
+
+  private async handleDisposed(session: Session): Promise<void> {
+    const id = String(session.id)
+    const child = this.observed.get(id)
+    if (child !== undefined) {
+      await child.ready
+      this.observed.delete(id)
+      if (child.leaseId !== null) {
+        await this.ledger.endObserved(child.leaseId).catch((error: unknown) => {
+          this.ctx.logger.warn('hetero-model-router: observed session settlement failed: %s', error instanceof Error ? error.message : String(error))
+        })
+      }
+    }
+    const root = this.rootObserved.get(id)
+    if (root !== undefined) {
+      await root.ready
+      this.rootObserved.delete(id)
+      if (root.leaseId !== null) {
+        await this.ledger.endObserved(root.leaseId).catch((error: unknown) => {
+          this.ctx.logger.warn('hetero-model-router: root usage settlement failed: %s', error instanceof Error ? error.message : String(error))
+        })
+      }
     }
   }
 
@@ -270,8 +324,10 @@ export class DispatchMonitor {
     this.disposeSession()
     this.disposeStart()
     this.disposeEnd()
+    this.disposeDisposed()
     this.managed.clear()
     this.observed.clear()
+    this.rootObserved.clear()
     this.batches.clear()
     this.batchByChild.clear()
   }

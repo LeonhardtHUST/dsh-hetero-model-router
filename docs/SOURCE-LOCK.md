@@ -31,6 +31,7 @@
 | pnpm | `12.25.1` | DEV01 |
 | 实际 DSH CLI | `@deepseek-ai/dsh@0.2.2-rc.5` | `dsh --version` / 实际路径（DEV01） |
 | TypeScript dev deps | DSH `0.2.2-rc.5` 类型包 | `package.json`, `pnpm-lock.yaml` |
+| 固定目标 typecheck | DSH `0.2.3-alpha.3` npm 类型 | `pnpm typecheck:target` / `docs/development-evidence/TARGET-TYPECHECK.md` |
 | opencode-go plugin | 实际 profile `0.4.9` | 本机 profile；非固定 `0.5.3` |
 | Agency plugin | 实际 profile `1.4.0` | 本机 profile；非固定 `1.4.1` |
 

@@ -359,8 +359,15 @@ export class BudgetLedger {
       .length
   }
 
+  private observedKnownAU(root: RootLedger): number {
+    return Object.values(root.leases)
+      .filter(lease => lease.origin === 'observed')
+      .flatMap(lease => lease.attempts)
+      .reduce((sum, attempt) => sum + attempt.measurement.knownSubtotal, 0)
+  }
+
   private committed(root: RootLedger): number {
-    return root.spentAU + root.observedSpentAU + root.unknownAU + root.reservedAU
+    return root.spentAU + this.observedKnownAU(root) + root.unknownAU + root.reservedAU
   }
 
   private snapshotOf(root: RootLedger): LedgerSnapshot {
@@ -370,7 +377,7 @@ export class BudgetLedger {
       spentAU: roundAU(root.spentAU),
       unknownAU: roundAU(root.unknownAU),
       reservedAU: roundAU(root.reservedAU),
-      observedSpentAU: roundAU(root.observedSpentAU),
+      observedSpentAU: roundAU(this.observedKnownAU(root)),
       observedUnknownCalls: root.observedUnknownCalls,
       committedAU: roundAU(this.committed(root)),
       remainingAU: roundAU(root.budgetAU - this.committed(root)),

@@ -2,7 +2,7 @@
 
 面向 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的异构团队模型路由插件：高质量、默认、经济三档策略，Codex 与 DeepSeek flash 逻辑槽位，按角色路由，Host 权限交集，精确能力预检，原子预算/并发账本，真实设置页，以及可安装的 DSH bundle。
 
-> 状态：**技术预览 / 部分实现**。纯策略、AU、账本、Host 工具、三档 preset 注册与设置页已完成，并在隔离 web profile 中完成安装、加载、设置页保存、preset 显示与新建经济档 Session 的 smoke。真实 Codex/Flash 首请求、第三方 adapter 联合验收仍未执行。详见 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)。
+> 状态：**技术预览 / 核心 Flash 路径已真实验证**。在隔离 web profile 中已完成安装、设置页、preset、根模型首请求、真实 `team_routes` 调用、真实 `team_delegate` child、completion notice 与 ledger 结算。Codex 首请求、Agency nested call、Team Presets 联合运行仍未执行。详见 [REAL-ROUTE-SMOKE.md](docs/development-evidence/REAL-ROUTE-SMOKE.md)。
 
 ## 已实现
 
@@ -20,17 +20,21 @@
 - **共享 Host 服务**：`ctx.heteroModelRouter.resolveTeamPresetMember()` 供 Team Presets 创建前适配；附固定 commit 参考补丁。
 - **非受管理入口观测**：监听 `subagent/start` / `session/event` / `subagent/end`，把外部入口的真实 usage 记为 `observedSpentAU` / `observedUnknownCalls`，不伪造预算预约。
 - **跨进程账本锁**：同一 `ledger.json` 的 reload → mutate → save 由 5 秒获取 / 30 秒 stale 的 lockfile 串行化。
-- **37 项离线测试** 与静态打包门禁。
+- **38 项离线测试** 与静态打包门禁。
+- **真实 Flash 端到端 smoke**：根 route、工具调用、child route、completion notice 与 managed/observed ledger 均已跑通。
 
 ## 未验证 / 未实现
 
 | 范围 | 状态 | 说明 |
 |---|---|---|
 | 安装 / 加载 / Settings / preset | **pass（隔离 profile）** | `dsh plugin add`、页面保存 revision 0→1、四个 hetero preset 可见 |
-| 真实 Codex / Flash 首请求 | not-run | 隔离 smoke profile 未安装 Codex/Flash provider；当前仅做源码与单元测试 |
-| 当前 Host 版本 | partial | 固定目标为 DSH `0.2.3-alpha.3`，本机实际为 `0.2.2-rc.5`；代码按实际版本类型构建 |
-| Team Presets 创建前 resolver | partial | 共享 Host 服务 + 固定 0.3.6 参考补丁；未在完整 DSH checkout 编译或联合运行 |
-| Agency 正式 wrapper | partial | `team_agency` 通过官方工具管道调用原 `summon_expert_team`；未在装有 Agency 的真实 profile 首请求验证 |
+| 固定目标 DSH 0.2.3-alpha.3 类型 | **pass** | `pnpm typecheck:target`；见 `TARGET-TYPECHECK.md` |
+| 真实 Flash 根/子请求 | **pass（isolated smoke）** | 根与 child header 均为 `dsh-opencode-go/deepseek-v4.1-flash/low`；child 返回 `CHILD_OK` |
+| 真实 `team_routes` / `team_delegate` | **pass（isolated smoke）** | 工具调用、activation 回执、completion notice、ledger 结算均有 durable session 证据 |
+| 真实 Codex 首请求 | not-run | smoke profile 未安装 Codex provider；`team_routes` 对 Codex 返回 `TEAM_MODEL_UNRESOLVED` |
+| 当前 Host 版本 | partial | 固定目标 `0.2.3-alpha.3` 类型检查通过；运行时 smoke 在本机 `0.2.2-rc.5` |
+| Team Presets 创建前 resolver | partial | 共享 Host 服务 + 固定 0.3.6 参考补丁；补丁语法检查通过，未在完整 DSH checkout 编译或联合运行 |
+| Agency 正式 wrapper | partial | `team_agency` 通过官方工具管道调用原 `summon_expert_team`；本 profile 未装 Agency，nested call 未跑 |
 | Web 设置页运行态 | **pass（隔离 profile）** | 已点击打开、保存成功；见 `docs/development-evidence/` 截图 |
 | Desktop 设置页运行态 | not-run | 未执行 |
 | 全树预算硬上限 | partial | `team_delegate`/`team_agency` 管理路径有预约；Team Presets、外部 CLI 等只做 observed 记账，不承诺硬上限 |
@@ -82,6 +86,7 @@ pnpm typecheck
 pnpm build
 pnpm test
 pnpm check
+pnpm typecheck:target
 pnpm check:commits
 pnpm verify:devkit
 ```
@@ -97,7 +102,7 @@ src/ledger.ts            根预算/并发预约与持久化
 src/host/                Config schema、投影、能力预检、工具、preset、监控
 src/client/              settings.section 页面
 scripts/                 构建、打包门禁、提交规则检查
-test/                    37 项离线行为测试
+test/                    38 项离线行为测试
 docs/devkit-v0.2.1/      原始开发指令包（只读输入）
 docs/development-evidence/ DEV01–DEV04 实际记录
 ```

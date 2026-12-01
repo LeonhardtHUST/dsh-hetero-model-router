@@ -445,13 +445,14 @@ export function rootRouteForTier(config: RouterConfig, tierId: TierId): Route {
   }
 }
 
-/** Snapshot of all four role routes for the model-facing read-only tool. */
+/** One role's route or its per-role preflight diagnostic. */
 export interface RouteTableRow {
   readonly role: RoleId
   readonly lane: LaneId | null
-  readonly bindingMode: RoleBinding['mode']
-  readonly route: Route
-  readonly predictedAU: number
+  readonly bindingMode: RoleBinding['mode'] | null
+  readonly route: Route | null
+  readonly predictedAU: number | null
+  readonly error: { readonly code: RouterErrorCode; readonly message: string } | null
 }
 
 export interface RouteTable {
@@ -476,17 +477,32 @@ export function routeTable(input: {
   readonly policyRevision: number
 }): RouteTable {
   const roles = ROLE_IDS.map((role, index): RouteTableRow => {
-    const decision = resolveRoute({
-      ...input,
-      role,
-      decisionId: `routes-${index + 1}`,
-    })
-    return {
-      role,
-      lane: decision.lane,
-      bindingMode: decision.bindingMode,
-      route: decision.route,
-      predictedAU: decision.predictedAU,
+    try {
+      const decision = resolveRoute({
+        ...input,
+        role,
+        decisionId: `routes-${index + 1}`,
+      })
+      return {
+        role,
+        lane: decision.lane,
+        bindingMode: decision.bindingMode,
+        route: decision.route,
+        predictedAU: decision.predictedAU,
+        error: null,
+      }
+    } catch (error) {
+      if (error instanceof RouterError) {
+        return {
+          role,
+          lane: null,
+          bindingMode: null,
+          route: null,
+          predictedAU: null,
+          error: { code: error.code, message: error.message },
+        }
+      }
+      throw error
     }
   })
   return {

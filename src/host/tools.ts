@@ -99,7 +99,7 @@ const ROUTE_TABLE_OUTPUT = {
         properties: {
           role: { type: 'string', required: true },
           lane: { type: 'string' },
-          bindingMode: { type: 'string', required: true },
+          bindingMode: { type: 'string' },
           route: {
             type: 'object',
             additionalProperties: false,
@@ -110,6 +110,14 @@ const ROUTE_TABLE_OUTPUT = {
             },
           },
           predictedAU: { type: 'number' },
+          error: {
+            type: 'object',
+            additionalProperties: false,
+            properties: {
+              code: { type: 'string', required: true },
+              message: { type: 'string', required: true },
+            },
+          },
         },
       },
     },
@@ -126,6 +134,14 @@ const ROUTE_TABLE_OUTPUT = {
       },
     },
     predictedAU: { type: 'number' },
+    error: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        code: { type: 'string', required: true },
+        message: { type: 'string', required: true },
+      },
+    },
     plan: {
       type: 'object',
       additionalProperties: false,
@@ -333,11 +349,27 @@ export async function registerRouterTools(deps: RouterToolDeps): Promise<() => v
     output: {
       schema: ROUTE_TABLE_OUTPUT as any,
       render: (_args, value) => {
-        const row = value as { tier?: string; kind?: string; route?: { provider: string; model: string; reasoningEffort: string } }
-        if (row.kind === 'route-detail' && row.route !== undefined) {
-          return [{ type: 'text', text: `${row.tier ?? 'current'}: ${row.route.provider}/${row.route.model}/${row.route.reasoningEffort}` }]
+        const detail = value as {
+          tier?: string
+          role?: string
+          kind?: string
+          route?: { provider: string; model: string; reasoningEffort: string }
+          error?: { code: string; message: string }
+          roles?: readonly { role: string; route?: unknown; error?: { code: string; message: string } }[]
         }
-        return [{ type: 'text', text: `route table for ${row.tier ?? 'current tier'}` }]
+        if (detail.kind === 'route-detail') {
+          if (detail.route !== undefined) {
+            return [{ type: 'text', text: `${detail.tier ?? 'current'}/${detail.role ?? 'role'}: ${detail.route.provider}/${detail.route.model}/${detail.route.reasoningEffort}` }]
+          }
+          return [{ type: 'text', text: `${detail.tier ?? 'current'}/${detail.role ?? 'role'}: ${detail.error?.code ?? 'TEAM_ROUTE_UNAVAILABLE'}: ${detail.error?.message ?? 'no route was returned'}` }]
+        }
+        const rows = detail.roles ?? []
+        const errors = rows.filter(row => row.error !== undefined)
+        return [{
+          type: 'text',
+          text: `route table for ${detail.tier ?? 'current tier'}: ${String(rows.length - errors.length)}/${String(rows.length)} roles resolved`
+            + (errors.length === 0 ? '' : `; ${errors.map(row => `${row.role}=${row.error?.code ?? 'error'}`).join(', ')}`),
+        }]
       },
       presentationMeta: (_args, value) => ({ kind: (value as { kind?: string }).kind ?? 'route-table' }),
     },
@@ -374,9 +406,10 @@ export async function registerRouterTools(deps: RouterToolDeps): Promise<() => v
             tier: table.tier,
             role: row.role,
             lane: row.lane ?? 'unmapped',
-            bindingMode: row.bindingMode,
-            route: routeObject(row.route),
-            predictedAU: row.predictedAU,
+            ...row.bindingMode === null ? {} : { bindingMode: row.bindingMode },
+            ...row.route === null ? {} : { route: routeObject(row.route) },
+            ...row.predictedAU === null ? {} : { predictedAU: row.predictedAU },
+            ...row.error === null ? {} : { error: row.error },
             maxActiveChildren: table.maxActiveChildren,
             unresolved: capabilities.unresolved,
             warnings: table.warnings,
@@ -393,9 +426,10 @@ export async function registerRouterTools(deps: RouterToolDeps): Promise<() => v
           roles: table.roles.map(row => ({
             role: row.role,
             lane: row.lane ?? 'unmapped',
-            bindingMode: row.bindingMode,
-            route: routeObject(row.route),
-            predictedAU: row.predictedAU,
+            ...row.bindingMode === null ? {} : { bindingMode: row.bindingMode },
+            ...row.route === null ? {} : { route: routeObject(row.route) },
+            ...row.predictedAU === null ? {} : { predictedAU: row.predictedAU },
+            ...row.error === null ? {} : { error: row.error },
           })),
           plan: {
             unit: table.plan.unit,
@@ -643,7 +677,7 @@ export async function registerRouterTools(deps: RouterToolDeps): Promise<() => v
         if (seen.has(assignment.expert)) throw new RouterError('TEAM_CONFIG_INVALID', `Agency assignment repeats expert "${assignment.expert}"`)
         seen.add(assignment.expert)
       }
-      if (ctx.tools.executable('summon_expert_team', agent, exec.toolSet) === undefined) {
+      if (ctx.tools.get('summon_expert_team', agent) === undefined) {
         throw new RouterError('TEAM_CONFIG_INVALID', 'Agency `summon_expert_team` is not visible in this step; load the Agency plugin or keep the tool in the active tool set')
       }
       const config = deps.readConfig()
@@ -718,7 +752,11 @@ export async function registerRouterTools(deps: RouterToolDeps): Promise<() => v
         expectedChildren: args.assignments.length,
       })
       try {
-        const nested = await ctx.tools.execute({
+        // DSH 0.2.2 exposes `toolSet`; 0.2.3-alpha renamed it to `toolStep`.
+        // Forward whichever admission handle this Host provides without
+        // compiling against either incompatible property name.
+        const execution = exec as unknown as { toolSet?: unknown; toolStep?: unknown }
+        const nestedInput: Record<string, unknown> = {
           calls: [{
             type: 'tool-call' as const,
             id: ToolCallId(`agency-call-${randomUUID()}`),
@@ -727,8 +765,10 @@ export async function registerRouterTools(deps: RouterToolDeps): Promise<() => v
           }],
           signal: exec.signal,
           agent,
-          toolSet: exec.toolSet,
-        })
+        }
+        if (execution.toolSet !== undefined) nestedInput.toolSet = execution.toolSet
+        else if (execution.toolStep !== undefined) nestedInput.toolStep = execution.toolStep
+        const nested = await ctx.tools.execute(nestedInput as never)
         const call = nested.results[0]
         if (call === undefined) throw new Error('Agency tool returned no result')
         if (call.result.isError) {

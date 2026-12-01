@@ -31,6 +31,7 @@ pnpm typecheck
 pnpm build
 pnpm test
 pnpm check
+pnpm typecheck:target
 ```
 
 任何跨模块契约、权限、预算、恢复语义的变化都必须有测试或明确 `not-run`。

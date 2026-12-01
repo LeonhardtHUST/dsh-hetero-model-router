@@ -64,7 +64,8 @@
     "check": "pnpm typecheck && pnpm build && pnpm test && node scripts/check-package.mjs",
     "commitlint": "commitlint",
     "check:commits": "node scripts/check-commit-policy.mjs",
-    "verify:devkit": "node docs/devkit-v0.2.1/scripts/verify-package.mjs && node docs/devkit-v0.2.1/scripts/run-offline-checks.mjs"
+    "verify:devkit": "node docs/devkit-v0.2.1/scripts/verify-package.mjs && node docs/devkit-v0.2.1/scripts/run-offline-checks.mjs",
+    "typecheck:target": "node scripts/typecheck-target.mjs"
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",

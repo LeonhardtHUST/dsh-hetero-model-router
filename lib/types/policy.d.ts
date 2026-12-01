@@ -175,13 +175,17 @@ export declare function routeForBinding(config: RouterConfig, tier: TierPolicy, 
 export declare function resolveRoute(input: ResolveRouteInput): RouteDecision;
 /** Root model route for one tier. */
 export declare function rootRouteForTier(config: RouterConfig, tierId: TierId): Route;
-/** Snapshot of all four role routes for the model-facing read-only tool. */
+/** One role's route or its per-role preflight diagnostic. */
 export interface RouteTableRow {
     readonly role: RoleId;
     readonly lane: LaneId | null;
-    readonly bindingMode: RoleBinding['mode'];
-    readonly route: Route;
-    readonly predictedAU: number;
+    readonly bindingMode: RoleBinding['mode'] | null;
+    readonly route: Route | null;
+    readonly predictedAU: number | null;
+    readonly error: {
+        readonly code: RouterErrorCode;
+        readonly message: string;
+    } | null;
 }
 export interface RouteTable {
     readonly kind: 'route-table';
