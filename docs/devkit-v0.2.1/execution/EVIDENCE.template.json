@@ -1,0 +1,1197 @@
+{
+  "projectFormat": {
+    "name": "dsh-hetero-model-router-development-evidence-template",
+    "formatVersion": 1,
+    "devkitVersion": "0.2.1",
+    "isOfficialUpstreamSchema": false,
+    "definition": "本 JSON 的全部字段、枚举、记录形状和文件关系均为本项目拟议证据格式；不是 DSH、Team Presets、Agency 或 provider 官方 schema。",
+    "fillPolicy": "复制到具体运行记录后填真实值；null 表示尚未获得，空数组表示未采集。模板 recordTemplate 仅描述待采集项目，不计入真实运行或验收。",
+    "statusVocabulary": [
+      "not-run",
+      "running",
+      "passed",
+      "failed",
+      "blocked"
+    ],
+    "acceptanceMapping": "A01-A22 对应原工程计划§13；C01-C10依次对应兼容补充§9第1-10项。",
+    "redactionPolicy": "保存脱敏配置、usage 与必要路由信息；不保存凭据、登录token或不必要的用户任务正文。"
+  },
+  "inputDocuments": {
+    "engineeringPlan": "../docs/DSH-Heterogeneous-Team-Engineering-Plan.md",
+    "originalHandoff": "../docs/DSH-Heterogeneous-Team-Agent-Handoff.md",
+    "compatibilityAddendum": "../docs/DSH-Team-Plugin-Compatibility-Addendum.md",
+    "sourceLock": "../evidence/source-lock.json",
+    "acceptanceMatrix": "ACCEPTANCE-MATRIX.md",
+    "offlineValidation": "../offline-template/VALIDATION.md",
+    "minimalPatch": "../PATCH-v0.2.1.md",
+    "developmentTeam": "DEVELOPMENT-TEAM.md",
+    "repositorySetup": "REPOSITORY-SETUP.md"
+  },
+  "fixedResearchBaselines": [
+    {
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "versionOrTag": "0.2.3-alpha.3",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079"
+    },
+    {
+      "repository": "https://github.com/Duskriver/dsh-opencode-go",
+      "versionOrTag": "0.5.3",
+      "commit": "9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798"
+    },
+    {
+      "repository": "https://github.com/earendil-works/pi",
+      "versionOrTag": "v1.3.0",
+      "commit": "71023aec1546d6d677a65669c5665c0927ce0dd0"
+    },
+    {
+      "repository": "https://github.com/openai/codex",
+      "versionOrTag": null,
+      "commit": "83545f351497540aa2ca4dffecdbc204fc8c0eb6"
+    },
+    {
+      "repository": "https://github.com/WSL043/dsh-codex-subscription",
+      "versionOrTag": "3.2.36",
+      "commit": "ccdeabfea440ae745ed86f7998b6586ad696e796"
+    },
+    {
+      "repository": "https://github.com/bloodarea/dsh-agent-team-presets",
+      "versionOrTag": "0.3.6",
+      "commit": "b571eb5918a59ffd3536372e6ebb10f759cb60f6"
+    },
+    {
+      "repository": "https://github.com/MichengAI/dsh-agency-agents",
+      "versionOrTag": "1.4.1",
+      "commit": "c26c8a760125be0da92c62941f999459733f3689"
+    }
+  ],
+  "releaseScope": {
+    "implementationStatus": "not-started",
+    "independentPresetStatus": "not-run",
+    "agencyAdapterStatus": "not-run",
+    "teamPresetsAdapterStatus": "not-run",
+    "combinedOrchestratorStatus": "not-run",
+    "supportedProfiles": [],
+    "supportedPlatforms": [],
+    "runtimeCompatibilityVerified": false,
+    "manifestGateGuidance": "固定DSH使用includePrerelease:true；声明范围满足与实际加载/请求/恢复是不同证据。"
+  },
+  "defaultBindingCandidates": [
+    {
+      "lane": "codex",
+      "userAlias": "OpenAI Codex",
+      "providerId": "openai-codex",
+      "candidateModelId": "gpt-6.1-sol",
+      "resolvedModelId": null,
+      "displayName": null,
+      "resolutionStatus": "not-run",
+      "owner": null,
+      "capabilitySnapshotId": null
+    },
+    {
+      "lane": "flash",
+      "userAlias": "DeepSeek flash",
+      "providerId": "dsh-opencode-go",
+      "candidateModelId": "deepseek-v4.1-flash",
+      "resolvedModelId": null,
+      "displayName": null,
+      "resolutionStatus": "not-run",
+      "owner": null,
+      "capabilitySnapshotId": null
+    }
+  ],
+  "designPriors": {
+    "evidenceKind": "project-design-prior-unvalidated",
+    "costModelVersion": "au-v1-prior-2026-12-01",
+    "referenceConfiguration": {
+      "providerId": "dsh-opencode-go",
+      "modelId": "deepseek-v4.1-flash",
+      "reasoningEffort": "low"
+    },
+    "baselineWorkUnits": 100,
+    "modelWeights": {
+      "codex": 4,
+      "flash": 1
+    },
+    "effortExpansionPriors": {
+      "codex": {
+        "medium": 1.15,
+        "high": 1.5,
+        "xhigh": 2
+      },
+      "flash": {
+        "low": 1,
+        "high": 1.25,
+        "max": 1.8
+      }
+    },
+    "tokenWeights": {
+      "uncachedInput": 1,
+      "cacheRead": 0.1,
+      "cacheWrite": 1,
+      "totalOutput": 4
+    },
+    "presets": [
+      {
+        "id": "quality",
+        "rootLane": "codex",
+        "codexWorkShare": 0.7,
+        "flashWorkShare": 0.3,
+        "codexEffort": "xhigh",
+        "flashEffort": "max",
+        "maxActiveChildren": 4,
+        "plannedAU": 614
+      },
+      {
+        "id": "default",
+        "rootLane": "codex",
+        "codexWorkShare": 0.35,
+        "flashWorkShare": 0.65,
+        "codexEffort": "high",
+        "flashEffort": "high",
+        "maxActiveChildren": 3,
+        "plannedAU": 291.25
+      },
+      {
+        "id": "economy",
+        "rootLane": "flash",
+        "codexWorkShare": 0.1,
+        "flashWorkShare": 0.9,
+        "codexEffort": "medium",
+        "flashEffort": "low",
+        "maxActiveChildren": 2,
+        "plannedAU": 136
+      }
+    ],
+    "guidance": "仅在固定参考工作量/系数下比较规划AU；实际AU直接加权互斥token，不再次乘effort或叠加已含于output的reasoning。"
+  },
+  "historicalReferenceEvidence": {
+    "source": "../offline-template/VALIDATION.md",
+    "evidenceKind": "historical-offline-reference-only",
+    "recordedNodeVersion": "v24.22.3",
+    "recordedTestCount": 11,
+    "recordedPassingTestCount": 11,
+    "recordedDemoAU": [
+      614,
+      291.25,
+      136
+    ],
+    "replayedInCurrentImplementation": false,
+    "countsTowardProductionAcceptance": false,
+    "replayRuns": []
+  },
+  "implementation": {
+    "repository": null,
+    "branch": null,
+    "commit": null,
+    "dirtyWorkingTree": null,
+    "lockfilePath": null,
+    "lockfileSha256": null,
+    "sourceDiffPath": null,
+    "upstreamPatchArtifacts": [],
+    "owners": [],
+    "workPackages": [
+      {
+        "id": "WP0",
+        "status": "not-run",
+        "owner": null,
+        "commit": null,
+        "evidenceIds": []
+      },
+      {
+        "id": "WP1",
+        "status": "not-run",
+        "owner": null,
+        "commit": null,
+        "evidenceIds": []
+      },
+      {
+        "id": "WP2",
+        "status": "not-run",
+        "owner": null,
+        "commit": null,
+        "evidenceIds": []
+      },
+      {
+        "id": "WP2A",
+        "status": "not-run",
+        "owner": null,
+        "commit": null,
+        "evidenceIds": []
+      },
+      {
+        "id": "WP2T",
+        "status": "not-run",
+        "owner": null,
+        "commit": null,
+        "evidenceIds": []
+      },
+      {
+        "id": "WP3",
+        "status": "not-run",
+        "owner": null,
+        "commit": null,
+        "evidenceIds": []
+      },
+      {
+        "id": "WP4",
+        "status": "not-run",
+        "owner": null,
+        "commit": null,
+        "evidenceIds": []
+      },
+      {
+        "id": "WP5",
+        "status": "not-run",
+        "owner": null,
+        "commit": null,
+        "evidenceIds": []
+      },
+      {
+        "id": "WP6",
+        "status": "not-run",
+        "owner": null,
+        "commit": null,
+        "evidenceIds": []
+      },
+      {
+        "id": "WP7",
+        "status": "not-run",
+        "owner": null,
+        "commit": null,
+        "evidenceIds": []
+      }
+    ]
+  },
+  "actualEnvironment": {
+    "capturedAt": null,
+    "timezone": null,
+    "os": null,
+    "architecture": null,
+    "nodeVersion": null,
+    "packageManager": null,
+    "packageManagerVersion": null,
+    "dshVersion": null,
+    "dshCommit": null,
+    "profile": null,
+    "actualPlugins": [],
+    "providerOwners": [],
+    "baselineDifferences": [],
+    "manifestGateEvidence": [],
+    "dependencyResolutionEvidence": [],
+    "actualLoadEvidence": []
+  },
+  "commandRuns": [],
+  "commandRunTemplate": {
+    "runId": null,
+    "level": null,
+    "allowedLevels": [
+      "build",
+      "unit",
+      "host",
+      "live",
+      "recovery",
+      "stress",
+      "ui",
+      "platform",
+      "reference-replay"
+    ],
+    "dataKind": null,
+    "allowedDataKinds": [
+      "synthetic-fixture",
+      "real-host-fixture-provider",
+      "live-provider",
+      "historical-reference"
+    ],
+    "command": null,
+    "workingDirectory": null,
+    "startedAt": null,
+    "endedAt": null,
+    "exitCode": null,
+    "status": "not-run",
+    "implementationCommit": null,
+    "environmentId": null,
+    "stdoutArtifact": null,
+    "stderrArtifact": null,
+    "acceptanceIds": [],
+    "redacted": true
+  },
+  "capabilitySnapshots": [],
+  "capabilitySnapshotTemplate": {
+    "snapshotId": null,
+    "sourceKind": null,
+    "sourceArtifact": null,
+    "capturedAt": null,
+    "fixtureOnly": null,
+    "providerId": null,
+    "ownerIdentity": null,
+    "exactModelId": null,
+    "displayName": null,
+    "advertisedEfforts": null,
+    "resolvedCallConfigArtifact": null,
+    "status": "not-run",
+    "guidance": "在线验收只能引用实际provider的目录/resolve结果；合成快照必须fixtureOnly=true。"
+  },
+  "routingDecisions": [],
+  "routingDecisionTemplate": {
+    "decisionId": null,
+    "sourcePlugin": null,
+    "sourceEntryPoint": null,
+    "rootTaskId": null,
+    "rootSessionId": null,
+    "parentSessionId": null,
+    "teamId": null,
+    "memberStableId": null,
+    "role": null,
+    "expertSlug": null,
+    "tier": null,
+    "bindingMode": null,
+    "bindingModes": [
+      "fixed",
+      "inherit",
+      "policy"
+    ],
+    "requestedRoute": {
+      "provider": null,
+      "model": null,
+      "reasoningEffort": null
+    },
+    "selectedRoute": {
+      "provider": null,
+      "model": null,
+      "reasoningEffort": null
+    },
+    "actualRetainedRoute": {
+      "provider": null,
+      "model": null,
+      "reasoningEffort": null
+    },
+    "lifecycleBranch": null,
+    "lifecycleBranches": [
+      "new",
+      "resident-reuse",
+      "resume",
+      "fork",
+      "clear",
+      "compact",
+      "member-root"
+    ],
+    "routeSource": null,
+    "explicitUserChoiceEvidence": null,
+    "policyRevision": null,
+    "hostPolicyEvidenceId": null,
+    "hostPolicyRevision": null,
+    "capabilitySnapshotId": null,
+    "backendIdentity": null,
+    "preflightArtifact": null,
+    "preStartRevalidationArtifact": null,
+    "reservationId": null,
+    "costModelVersion": null,
+    "reason": null,
+    "status": "not-run"
+  },
+  "routeConsistencyChecks": [],
+  "routeConsistencyCheckTemplate": {
+    "decisionId": null,
+    "childSessionId": null,
+    "durableSnapshotArtifact": null,
+    "configuredRouteReplyArtifact": null,
+    "modelSelectionEventArtifact": null,
+    "firstRequestArtifact": null,
+    "extractedFirstRequestRoute": {
+      "provider": null,
+      "model": null,
+      "reasoningEffort": null
+    },
+    "consistencyStatus": "not-run",
+    "captureGuidance": "原始事件/日志以实装DSH版本为准；此处字段只是本项目提取值，不假设官方事件有同名字段。"
+  },
+  "attempts": [],
+  "attemptRecordTemplate": {
+    "projectAttemptId": null,
+    "nativeIdentityEvidenceArtifact": null,
+    "nativeIdentityDeduplicationRule": null,
+    "sourcePlugin": null,
+    "sessionId": null,
+    "parentSessionId": null,
+    "rootTaskId": null,
+    "decisionId": null,
+    "dispatchId": null,
+    "activationName": null,
+    "route": {
+      "provider": null,
+      "model": null,
+      "requestedEffort": null,
+      "effectiveEffort": null
+    },
+    "attemptOutcome": null,
+    "attemptOutcomes": [
+      "completed",
+      "error",
+      "cancelled",
+      "disconnected",
+      "unknown"
+    ],
+    "requestDispatched": null,
+    "dispatchedAt": null,
+    "terminatedAt": null,
+    "usageSamples": [],
+    "finalChosenUsageSampleId": null,
+    "replacementSemanticsVerified": null,
+    "retryOfProjectAttemptId": null,
+    "rawProviderUsageArtifact": null,
+    "normalizedUsage": {
+      "inputTokenSemantics": "unverified",
+      "inputTokens": null,
+      "cacheReadTokens": null,
+      "cacheWriteTokens": null,
+      "outputTokens": null,
+      "reasoningTokens": null,
+      "reasoningIncludedInOutput": null,
+      "unknownComponents": [],
+      "completeness": null
+    },
+    "observedAU": {
+      "costModelVersion": null,
+      "appliedModelWeight": null,
+      "appliedTokenWeights": null,
+      "knownSubtotal": null,
+      "totalAU": null,
+      "completeness": null,
+      "unknownComponents": []
+    },
+    "settlementGuidance": "所有已发attempt均保留；error/cancelled具有已知usage时照常结算，缺失项保留unknown。"
+  },
+  "reservations": [],
+  "reservationRecordTemplate": {
+    "reservationId": null,
+    "rootTaskId": null,
+    "decisionIds": [],
+    "predictedAU": null,
+    "budgetAdmissionState": null,
+    "documentedProjectStates": [
+      "reserved",
+      "admitted",
+      "in_flight",
+      "settled",
+      "cancelled_before_dispatch",
+      "usage_unknown"
+    ],
+    "atomicAdmissionEvidenceArtifact": null,
+    "knownConsumedAU": null,
+    "conservativeUnknownHoldAU": null,
+    "unusedBudgetReleasedAU": null,
+    "usageSettlementArtifact": null,
+    "budgetReleaseReason": null,
+    "lastReconciledAt": null,
+    "guidance": "预算状态、容量状态和任务验收独立记录；unknown不默认为零或自动退款。"
+  },
+  "activationCapacityEvents": [],
+  "activationCapacityEventTemplate": {
+    "rootSessionId": null,
+    "activationName": null,
+    "childSessionId": null,
+    "sourcePlugin": null,
+    "lifecycleState": null,
+    "lifecycleStates": [
+      "starting",
+      "resident",
+      "stopping",
+      "released",
+      "maintenance-without-work"
+    ],
+    "tierLimit": null,
+    "hostLimit": null,
+    "pluginPermitId": null,
+    "existingResidentReused": null,
+    "countBefore": null,
+    "countAfter": null,
+    "atomicPermitEvidenceArtifact": null,
+    "confirmedTerminalEvidenceArtifact": null,
+    "actualResourceReleaseArtifact": null,
+    "capacityReleasedAt": null,
+    "guidance": "已有resident复用保持应计名额；维护性无工作恢复单列；槽位释放不能代替用量结算。"
+  },
+  "coverageInventory": [
+    {
+      "path": "root-model-request",
+      "status": "not-run",
+      "decisionCoverage": null,
+      "accountingCoverage": null,
+      "admissionCoverage": null,
+      "coveredRootScope": null,
+      "reasonIfUncovered": null,
+      "evidenceIds": []
+    },
+    {
+      "path": "independent-team_delegate",
+      "status": "not-run",
+      "decisionCoverage": null,
+      "accountingCoverage": null,
+      "admissionCoverage": null,
+      "coveredRootScope": null,
+      "reasonIfUncovered": null,
+      "evidenceIds": []
+    },
+    {
+      "path": "team-presets-spawn_team_member",
+      "status": "not-run",
+      "decisionCoverage": null,
+      "accountingCoverage": null,
+      "admissionCoverage": null,
+      "coveredRootScope": null,
+      "reasonIfUncovered": null,
+      "evidenceIds": []
+    },
+    {
+      "path": "agency-summon_expert",
+      "status": "not-run",
+      "decisionCoverage": null,
+      "accountingCoverage": null,
+      "admissionCoverage": null,
+      "coveredRootScope": null,
+      "reasonIfUncovered": null,
+      "evidenceIds": []
+    },
+    {
+      "path": "agency-summon_experts",
+      "status": "not-run",
+      "decisionCoverage": null,
+      "accountingCoverage": null,
+      "admissionCoverage": null,
+      "coveredRootScope": null,
+      "reasonIfUncovered": null,
+      "evidenceIds": []
+    },
+    {
+      "path": "agency-summon_expert_team",
+      "status": "not-run",
+      "decisionCoverage": null,
+      "accountingCoverage": null,
+      "admissionCoverage": null,
+      "coveredRootScope": null,
+      "reasonIfUncovered": null,
+      "evidenceIds": []
+    },
+    {
+      "path": "agency-resident-reuse",
+      "status": "not-run",
+      "decisionCoverage": null,
+      "accountingCoverage": null,
+      "admissionCoverage": null,
+      "coveredRootScope": null,
+      "reasonIfUncovered": null,
+      "evidenceIds": []
+    },
+    {
+      "path": "native-subagent",
+      "status": "not-run",
+      "decisionCoverage": null,
+      "accountingCoverage": null,
+      "admissionCoverage": null,
+      "coveredRootScope": null,
+      "reasonIfUncovered": null,
+      "evidenceIds": []
+    },
+    {
+      "path": "native-fork",
+      "status": "not-run",
+      "decisionCoverage": null,
+      "accountingCoverage": null,
+      "admissionCoverage": null,
+      "coveredRootScope": null,
+      "reasonIfUncovered": null,
+      "evidenceIds": []
+    },
+    {
+      "path": "workflow",
+      "status": "not-run",
+      "decisionCoverage": null,
+      "accountingCoverage": null,
+      "admissionCoverage": null,
+      "coveredRootScope": null,
+      "reasonIfUncovered": null,
+      "evidenceIds": []
+    },
+    {
+      "path": "same-step-retry",
+      "status": "not-run",
+      "decisionCoverage": null,
+      "accountingCoverage": null,
+      "admissionCoverage": null,
+      "coveredRootScope": null,
+      "reasonIfUncovered": null,
+      "evidenceIds": []
+    },
+    {
+      "path": "compaction-or-helper",
+      "status": "not-run",
+      "decisionCoverage": null,
+      "accountingCoverage": null,
+      "admissionCoverage": null,
+      "coveredRootScope": null,
+      "reasonIfUncovered": null,
+      "evidenceIds": []
+    },
+    {
+      "path": "external-cli-or-private-sdk",
+      "status": "not-run",
+      "decisionCoverage": null,
+      "accountingCoverage": null,
+      "admissionCoverage": null,
+      "coveredRootScope": null,
+      "reasonIfUncovered": null,
+      "evidenceIds": []
+    }
+  ],
+  "failureAndRecoveryRuns": [],
+  "failureAndRecoveryTemplate": {
+    "runId": null,
+    "scenario": null,
+    "failureInjectedAt": null,
+    "taskSideEffectCheckpointArtifact": null,
+    "beforeRestartArtifact": null,
+    "restoredSessionIdentityArtifact": null,
+    "afterRestartArtifact": null,
+    "blockedWorkContinuationArtifact": null,
+    "automaticWriteReplayOccurred": null,
+    "retainedRouteVerified": null,
+    "runningReuseRejectedBeforeMemberTaskCreation": null,
+    "reuseAfterTerminalStateRouteVerified": null,
+    "snapshotPersonaPermissionsSkillsVerified": null,
+    "knownUsageSettled": null,
+    "unknownUsagePreserved": null,
+    "capacityReleasedAfterConfirmedTerminal": null,
+    "status": "not-run",
+    "acceptanceIds": []
+  },
+  "acceptanceResults": [
+    {
+      "id": "A01",
+      "sourceSection": "engineering-plan§13",
+      "title": "干净支持版本安装",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "A02",
+      "sourceSection": "engineering-plan§13",
+      "title": "用户别名 DeepSeek flash",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "A03",
+      "sourceSection": "engineering-plan§13",
+      "title": "Codex/Flash 实际子请求路线",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "A04",
+      "sourceSection": "engineering-plan§13",
+      "title": "Host 选模关闭及非法授权",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "A05",
+      "sourceSection": "engineering-plan§13",
+      "title": "逐模型 effort 能力",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "A06",
+      "sourceSection": "engineering-plan§13",
+      "title": "显式 pair 及省略 effort 语义",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "A07",
+      "sourceSection": "engineering-plan§13",
+      "title": "并发编辑与派发复查",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "A08",
+      "sourceSection": "engineering-plan§13",
+      "title": "首轮后会话切档",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "A09",
+      "sourceSection": "engineering-plan§13",
+      "title": "根模型初始化与恢复",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "A10",
+      "sourceSection": "engineering-plan§13",
+      "title": "单会话动作与全局默认",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "A11",
+      "sourceSection": "engineering-plan§13",
+      "title": "受管理路径预算覆盖",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "A12",
+      "sourceSection": "engineering-plan§13",
+      "title": "原生权限边界",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "A13",
+      "sourceSection": "engineering-plan§13",
+      "title": "原子预算预约",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "A14",
+      "sourceSection": "engineering-plan§13",
+      "title": "stream/final/retry 去重",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "A15",
+      "sourceSection": "engineering-plan§13",
+      "title": "reasoning 与缓存计量",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "A16",
+      "sourceSection": "engineering-plan§13",
+      "title": "缺 usage、取消与断线",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "A17",
+      "sourceSection": "engineering-plan§13",
+      "title": "重启及先写后失败",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "A18",
+      "sourceSection": "engineering-plan§13",
+      "title": "卸载/reload/dispose",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "A19",
+      "sourceSection": "engineering-plan§13",
+      "title": "固定任务包三档对照",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "A20",
+      "sourceSection": "engineering-plan§13",
+      "title": "换型及权重重算",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "A21",
+      "sourceSection": "engineering-plan§13",
+      "title": "Headless",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "A22",
+      "sourceSection": "engineering-plan§13",
+      "title": "Windows/Linux",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "C01",
+      "sourceSection": "compatibility-addendum§9-item-1",
+      "title": "真实版本加载",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "C02",
+      "sourceSection": "compatibility-addendum§9-item-2",
+      "title": "首次请求一致性",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "C03",
+      "sourceSection": "compatibility-addendum§9-item-3",
+      "title": "fixed/inherit/policy 及隔离",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "C04",
+      "sourceSection": "compatibility-addendum§9-item-4",
+      "title": "Team 恢复",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "C05",
+      "sourceSection": "compatibility-addendum§9-item-5",
+      "title": "Agency 创建与复用",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "C06",
+      "sourceSection": "compatibility-addendum§9-item-6",
+      "title": "Host allowlist 与能力复查",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "C07",
+      "sourceSection": "compatibility-addendum§9-item-7",
+      "title": "工具执行链",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "C08",
+      "sourceSection": "compatibility-addendum§9-item-8",
+      "title": "全树并发与预算",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "C09",
+      "sourceSection": "compatibility-addendum§9-item-9",
+      "title": "递归与多入口",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "C10",
+      "sourceSection": "compatibility-addendum§9-item-10",
+      "title": "根入口与 UI",
+      "status": "not-run",
+      "runIds": [],
+      "evidenceArtifacts": [],
+      "observedResult": null,
+      "blockingCondition": null,
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  ],
+  "acceptanceTotals": {
+    "total": 32,
+    "notRun": 32,
+    "running": 0,
+    "passed": 0,
+    "failed": 0,
+    "blocked": 0
+  },
+  "qualityCostEvaluation": {
+    "status": "not-run",
+    "frozenTaskPackArtifact": null,
+    "qualityCriteriaArtifact": null,
+    "modelAndEffortSnapshotArtifact": null,
+    "costModelVersion": null,
+    "runIds": [],
+    "sampleCount": null,
+    "completionRate": null,
+    "unfinishedCount": null,
+    "reworkCount": null,
+    "elapsedTimeSummary": null,
+    "observedAUSummary": null,
+    "unknownUsageShare": null,
+    "uncertaintyMethod": null,
+    "planningOrderCheckArtifact": null,
+    "observedComparisonArtifact": null
+  },
+  "releaseEvidence": {
+    "status": "not-run",
+    "buildCommit": null,
+    "bundleArtifact": null,
+    "bundleSha256": null,
+    "cleanInstallRunIds": [],
+    "reloadDisposeRunIds": [],
+    "rollbackRunIds": [],
+    "creditsArtifact": null,
+    "compatibilityMatrixArtifact": null,
+    "documentedLimitations": [],
+    "reviewer": null
+  },
+  "developmentPatch": {
+    "version": "0.2.1",
+    "projectName": "dsh-hetero-model-router",
+    "workingDirectory": "/mnt/d/Projects/GitHub/dsh-hetero-model-router",
+    "packageManager": {
+      "name": "pnpm",
+      "actualVersion": null,
+      "lockfile": "pnpm-lock.yaml"
+    },
+    "commitPolicy": {
+      "extends": "@commitlint/config-angular",
+      "messageHasHan": true,
+      "hook": "commit-msg",
+      "targetStatus": "not-run"
+    },
+    "developmentTeam": {
+      "schemaVersion": 1,
+      "kind": "project-development-team-design",
+      "status": "design-not-a-dsh-config-schema",
+      "project": {
+        "name": "dsh-hetero-model-router",
+        "workingDirectory": "/mnt/d/Projects/GitHub/dsh-hetero-model-router"
+      },
+      "scope": "agents-implementing-the-plugin",
+      "main": {
+        "provider": "dsh-opencode-go",
+        "model": "deepseek-v4.1-flash",
+        "reasoningEffort": "max"
+      },
+      "allowedChildren": [
+        {
+          "toolName": "dev_flash_low",
+          "provider": "dsh-opencode-go",
+          "model": "deepseek-v4.1-flash",
+          "reasoningEffort": "low",
+          "tasks": [
+            "bounded-source-evidence",
+            "documentation-alignment",
+            "run-approved-checks",
+            "mechanical-edits-with-frozen-contract"
+          ]
+        },
+        {
+          "toolName": "dev_flash_high",
+          "provider": "dsh-opencode-go",
+          "model": "deepseek-v4.1-flash",
+          "reasoningEffort": "high",
+          "tasks": [
+            "bounded-module-implementation",
+            "behavior-tests",
+            "complex-evidence-review",
+            "independent-read-only-review"
+          ]
+        }
+      ],
+      "mainOnly": [
+        "architecture",
+        "public-contracts",
+        "permission-budget-lifecycle-decisions",
+        "dependency-and-lockfile-writes",
+        "integration",
+        "final-acceptance"
+      ],
+      "dispatch": {
+        "owner": "main",
+        "childMayDelegate": false,
+        "explicitEffortRequired": true,
+        "automaticModelFallback": false,
+        "recommendedConcurrentChildren": 2,
+        "maxDepth": 1,
+        "escalation": [
+          "low returns checkpoint to main; main may dispatch high",
+          "high returns cross-module decisions to main"
+        ]
+      },
+      "verification": {
+        "actualRouteEvidenceRequired": true,
+        "capabilityFailure": "blocked-no-silent-substitution",
+        "liveValidationStatus": "not-run"
+      },
+      "productPresetPolicy": "retain-v0.2-codex-flash-three-tiers"
+    },
+    "targetChecks": [
+      {
+        "id": "DEV01",
+        "status": "not-run",
+        "evidence": []
+      },
+      {
+        "id": "DEV02",
+        "status": "not-run",
+        "evidence": []
+      },
+      {
+        "id": "DEV03",
+        "status": "not-run",
+        "evidence": []
+      },
+      {
+        "id": "DEV04",
+        "status": "not-run",
+        "evidence": []
+      }
+    ]
+  }
+}

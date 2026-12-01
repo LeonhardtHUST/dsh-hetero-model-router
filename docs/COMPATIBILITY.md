@@ -1,0 +1,49 @@
+# Compatibility matrix
+
+## 目标与实测
+
+| 维度 | 目标 | 实测 | 结论 |
+|---|---|---|---|
+| DSH Host | `0.2.3-alpha.3` | `0.2.2-rc.5` | partial；类型按实际版本构建 |
+| DSH manifest gate / install | 可安装与加载 | `dsh plugin add` 到隔离 web profile 成功，Host 与 client bundle 加载 | pass（isolated smoke） |
+| dsh-opencode-go | `0.5.3` | `0.4.9` | partial；未验证目标版本 catalog |
+| Team Presets | `0.3.6` | `0.3.4` | not-run adapter |
+| Agency | `1.4.1` | `1.4.0` | only L1 pure argument bridge |
+| Node | `>=22.12` | `v26.13.1` | pass for local build |
+| Web settings page | DSH web profile | Settings section visible；保存 revision 0→1 | pass（isolated smoke） |
+| 三档 preset roster | DSH web profile | 高质量/默认/经济/worker 均显示为 Custom | pass（isolated smoke） |
+| Desktop / headless | 另行验证 | 未执行 | not-run |
+
+## Host API 使用
+
+| API | 用途 | 事实状态 |
+|---|---|---|
+| `ctx.settings.configure` / `settings/document-updated` | 自定义设置页与 revision | F（本机源码） |
+| `ctx.configForms`（client） | snapshot / subscribe / mutate | F（本机源码） |
+| `ctx.slots` | `settings.section` 页面注册 | F（本机源码） |
+| `ctx.agentPresets.register` | 三档 lead + worker preset | F（本机源码），V 未挂载 |
+| `ctx.sessionProjections.register` | tier、Host allowlist、model selection | F（本机源码） |
+| `ctx.llm.resolveModelInfo` / `resolveCallConfig` | exact route、effort、adapter 默认 | F（本机源码），V 未真实模型 |
+| `ctx.subagents.startActivation` | 原生 managed child | F（本机源码），V 未真实 spawn（smoke profile 未装 provider） |
+| `agent.model.select` | session 根模型选择 | F（本机源码），V 未首请求验证；smoke 中缺 provider，记录为未解析 |
+| `session.append` | tier 事件 | F（本机源码） |
+
+## 未覆盖入口
+
+- 原始 `subagent`、`subagent_fork`、`workflow` 等 DSH 工具不在本插件预算/路由内。
+- Team Presets 的成员创建代码未被 patch；当前只有纯 policy 供 adapter 使用。
+- Agency 原 summons 未被 wrapper 拦截；L1 只生成参数，不能保证所有入口都经过 reserve/settle。
+- 外部 CLI、脚本、SDK 直接发出的模型请求不在受管理调用树内。
+- 多 DSH 进程共享同一 `$DSH_HOME` 时，账本没有跨进程文件锁。
+
+## 声明规则
+
+在真实 Host 完成以下证据前，README/UI 只能写“技术预览/部分实现”：
+
+1. manifest 安装与加载。
+2. Settings 页面保存 revision。
+3. 根模型首请求 header。
+4. child 首请求 header。
+5. Host allowlist 拒绝/允许两侧。
+6. cancel、重启、unknown usage。
+7. Team Presets / Agency 联合路径。

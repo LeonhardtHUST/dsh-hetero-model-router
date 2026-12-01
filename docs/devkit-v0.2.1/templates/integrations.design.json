@@ -1,0 +1,41 @@
+{
+  "artifactKind": "proposed-project-config-design",
+  "schemaStatus": "requires-implementation",
+  "schemaVersion": 1,
+  "defaultPreset": "default",
+  "bindings": {
+    "codex": {
+      "provider": "openai-codex",
+      "modelCandidate": "gpt-6.1-sol",
+      "validation": "requires-runtime-validation"
+    },
+    "flash": {
+      "displayName": "DeepSeek flash",
+      "provider": "dsh-opencode-go",
+      "modelCandidate": "deepseek-v4.1-flash",
+      "validation": "requires-runtime-validation"
+    }
+  },
+  "bindingModes": ["fixed", "inherit", "policy"],
+  "integrations": {
+    "teamPresets": {
+      "package": "dsh-agent-team-presets",
+      "auditedVersion": "0.3.6",
+      "implementationStatus": "not-implemented",
+      "routeDecisionPoint": "after-member-route-read-before-validation-and-snapshot",
+      "existingMembers": "retain-frozen-route"
+    },
+    "agency": {
+      "package": "@michengai/dsh-agency-agents",
+      "auditedVersion": "1.4.1",
+      "implementationStatus": "not-implemented",
+      "modelFields": ["provider", "model", "reasoning_effort", "member_models"],
+      "existingNativeMembers": "report-retained-actual-route"
+    }
+  },
+  "coverage": {
+    "routeControl": "not-implemented",
+    "usageAccounting": "not-implemented",
+    "atomicAdmission": "not-implemented"
+  }
+}

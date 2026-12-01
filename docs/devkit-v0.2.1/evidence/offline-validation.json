@@ -1,0 +1,16 @@
+{
+  "command": "node scripts/run-offline-checks.mjs",
+  "nodeVersion": "v24.22.3",
+  "exitCode": 0,
+  "offlineTestsPassed": 11,
+  "originalTemplateChecksumEntriesVerified": 10,
+  "liveModelCallsMade": false,
+  "counts": {
+    "tests": 11,
+    "pass": 11,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  }
+}

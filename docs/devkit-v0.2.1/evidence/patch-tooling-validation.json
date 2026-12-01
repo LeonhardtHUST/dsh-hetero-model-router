@@ -1,0 +1,266 @@
+{
+  "status": "passed",
+  "date": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "scope": "temporary-workspace-template-validation",
+  "targetRepositoryInitialized": false,
+  "targetWorkingDirectory": "/mnt/d/Projects/GitHub/dsh-hetero-model-router",
+  "targetDshProfileLoaded": false,
+  "liveModelCallsMade": false,
+  "versions": [
+    {
+      "argv": [
+        "node",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/a3389e30a7c9/patch-tooling-validation",
+      "exitCode": 0,
+      "stdout": "v24.22.3\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "pnpm",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/a3389e30a7c9/patch-tooling-validation",
+      "exitCode": 0,
+      "stdout": "11.25.0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "pnpm",
+        "exec",
+        "commitlint",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/a3389e30a7c9/patch-tooling-validation",
+      "exitCode": 0,
+      "stdout": "@commitlint/cli@21.3.0\n",
+      "stderr": ""
+    }
+  ],
+  "installedPackages": {
+    "@commitlint/cli": {
+      "version": "21.3.0",
+      "gitHead": "c0bce295b8c1fbc4f692ec05fb760c8b157fb708",
+      "engines": {
+        "node": ">=22.12.0"
+      }
+    },
+    "@commitlint/config-angular": {
+      "version": "21.3.0",
+      "gitHead": "c0bce295b8c1fbc4f692ec05fb760c8b157fb708",
+      "engines": {
+        "node": ">=22.12.0"
+      }
+    }
+  },
+  "validationLockfileSha256": "b7c1bcb6dd5d02e5a0d7c2358e5c3a7f67a99bd179e9006e5a06ed852e007f5d",
+  "configAngularSourceMatchesInstalledPackage": true,
+  "commitlintCases": [
+    {
+      "name": "chinese-subject",
+      "expectedAccepted": true,
+      "actualExitCode": 0,
+      "expectedRule": null,
+      "passed": true,
+      "output": "",
+      "error": null
+    },
+    {
+      "name": "chinese-body",
+      "expectedAccepted": true,
+      "actualExitCode": 0,
+      "expectedRule": null,
+      "passed": true,
+      "output": "",
+      "error": null
+    },
+    {
+      "name": "chinese-docs",
+      "expectedAccepted": true,
+      "actualExitCode": 0,
+      "expectedRule": null,
+      "passed": true,
+      "output": "",
+      "error": null
+    },
+    {
+      "name": "english-only",
+      "expectedAccepted": false,
+      "actualExitCode": 1,
+      "expectedRule": "message-has-han",
+      "passed": true,
+      "output": "⧗   --- input ---\nfeat(router): add routing\n✖   提交消息至少包含一个汉字（标题、正文或页脚） [message-has-han]\n\n✖   found 1 problems, 0 warnings\nⓘ   Get help: https://github.com/conventional-changelog/commitlint/#what-is-commitlint",
+      "error": null
+    },
+    {
+      "name": "punctuation-only",
+      "expectedAccepted": false,
+      "actualExitCode": 1,
+      "expectedRule": "message-has-han",
+      "passed": true,
+      "output": "⧗   --- input ---\nfeat(router): 123，。！\n✖   提交消息至少包含一个汉字（标题、正文或页脚） [message-has-han]\n\n✖   found 1 problems, 0 warnings\nⓘ   Get help: https://github.com/conventional-changelog/commitlint/#what-is-commitlint",
+      "error": null
+    },
+    {
+      "name": "missing-angular-header",
+      "expectedAccepted": false,
+      "actualExitCode": 1,
+      "expectedRule": "type-empty",
+      "passed": true,
+      "output": "⧗   --- input ---\n新增三档路由\n✖   subject may not be empty [subject-empty]\n✖   type may not be empty [type-empty]\n\n✖   found 2 problems, 0 warnings\nⓘ   Get help: https://github.com/conventional-changelog/commitlint/#what-is-commitlint",
+      "error": null
+    },
+    {
+      "name": "unknown-type",
+      "expectedAccepted": false,
+      "actualExitCode": 1,
+      "expectedRule": "type-enum",
+      "passed": true,
+      "output": "⧗   --- input ---\nunknown(router): 新增路由\n✖   type must be one of [build, ci, docs, feat, fix, perf, refactor, revert, style, test] [type-enum]\n\n✖   found 1 problems, 0 warnings\nⓘ   Get help: https://github.com/conventional-changelog/commitlint/#what-is-commitlint",
+      "error": null
+    },
+    {
+      "name": "default-merge-ignore-disabled",
+      "expectedAccepted": false,
+      "actualExitCode": 1,
+      "expectedRule": "message-has-han",
+      "passed": true,
+      "output": "⧗   --- input ---\nMerge branch 'main'\n✖   subject may not be empty [subject-empty]\n✖   type may not be empty [type-empty]\n✖   提交消息至少包含一个汉字（标题、正文或页脚） [message-has-han]\n\n✖   found 3 problems, 0 warnings\nⓘ   Get help: https://github.com/conventional-changelog/commitlint/#what-is-commitlint",
+      "error": null
+    }
+  ],
+  "commitlintSummary": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0
+  },
+  "commitlintRun": {
+    "argv": [
+      "node",
+      "check-commit-policy.mjs"
+    ],
+    "cwd": "/workspace/scratch/a3389e30a7c9/patch-tooling-validation",
+    "exitCode": 0,
+    "stdout": "{\"name\":\"chinese-subject\",\"expectedAccepted\":true,\"actualExitCode\":0,\"expectedRule\":null,\"passed\":true,\"output\":\"\",\"error\":null}\n{\"name\":\"chinese-body\",\"expectedAccepted\":true,\"actualExitCode\":0,\"expectedRule\":null,\"passed\":true,\"output\":\"\",\"error\":null}\n{\"name\":\"chinese-docs\",\"expectedAccepted\":true,\"actualExitCode\":0,\"expectedRule\":null,\"passed\":true,\"output\":\"\",\"error\":null}\n{\"name\":\"english-only\",\"expectedAccepted\":false,\"actualExitCode\":1,\"expectedRule\":\"message-has-han\",\"passed\":true,\"output\":\"⧗   --- input ---\\nfeat(router): add routing\\n✖   提交消息至少包含一个汉字（标题、正文或页脚） [message-has-han]\\n\\n✖   found 1 problems, 0 warnings\\nⓘ   Get help: https://github.com/conventional-changelog/commitlint/#what-is-commitlint\",\"error\":null}\n{\"name\":\"punctuation-only\",\"expectedAccepted\":false,\"actualExitCode\":1,\"expectedRule\":\"message-has-han\",\"passed\":true,\"output\":\"⧗   --- input ---\\nfeat(router): 123，。！\\n✖   提交消息至少包含一个汉字（标题、正文或页脚） [message-has-han]\\n\\n✖   found 1 problems, 0 warnings\\nⓘ   Get help: https://github.com/conventional-changelog/commitlint/#what-is-commitlint\",\"error\":null}\n{\"name\":\"missing-angular-header\",\"expectedAccepted\":false,\"actualExitCode\":1,\"expectedRule\":\"type-empty\",\"passed\":true,\"output\":\"⧗   --- input ---\\n新增三档路由\\n✖   subject may not be empty [subject-empty]\\n✖   type may not be empty [type-empty]\\n\\n✖   found 2 problems, 0 warnings\\nⓘ   Get help: https://github.com/conventional-changelog/commitlint/#what-is-commitlint\",\"error\":null}\n{\"name\":\"unknown-type\",\"expectedAccepted\":false,\"actualExitCode\":1,\"expectedRule\":\"type-enum\",\"passed\":true,\"output\":\"⧗   --- input ---\\nunknown(router): 新增路由\\n✖   type must be one of [build, ci, docs, feat, fix, perf, refactor, revert, style, test] [type-enum]\\n\\n✖   found 1 problems, 0 warnings\\nⓘ   Get help: https://github.com/conventional-changelog/commitlint/#what-is-commitlint\",\"error\":null}\n{\"name\":\"default-merge-ignore-disabled\",\"expectedAccepted\":false,\"actualExitCode\":1,\"expectedRule\":\"message-has-han\",\"passed\":true,\"output\":\"⧗   --- input ---\\nMerge branch 'main'\\n✖   subject may not be empty [subject-empty]\\n✖   type may not be empty [type-empty]\\n✖   提交消息至少包含一个汉字（标题、正文或页脚） [message-has-han]\\n\\n✖   found 3 problems, 0 warnings\\nⓘ   Get help: https://github.com/conventional-changelog/commitlint/#what-is-commitlint\",\"error\":null}\n{\"total\":8,\"passed\":8,\"failed\":0}\n",
+    "stderr": ""
+  },
+  "hookSetup": [
+    {
+      "argv": [
+        "git",
+        "init"
+      ],
+      "cwd": "/workspace/scratch/a3389e30a7c9/patch-tooling-validation",
+      "exitCode": 0,
+      "stdout": "Initialized empty Git repository in /workspace/scratch/a3389e30a7c9/patch-tooling-validation/.git/\n",
+      "stderr": "hint: Using 'master' as the name for the initial branch. This default branch name\nhint: will change to \"main\" in Git 3.0. To configure the initial branch name\nhint: to use in all of your new repositories, which will suppress this warning,\nhint: call:\nhint:\nhint: \tgit config --global init.defaultBranch <name>\nhint:\nhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\nhint: 'development'. The just-created branch can be renamed via this command:\nhint:\nhint: \tgit branch -m <name>\nhint:\nhint: Disable this message with \"git config set advice.defaultBranchName false\"\n"
+    },
+    {
+      "argv": [
+        "git",
+        "config",
+        "--local",
+        "core.hooksPath",
+        ".githooks"
+      ],
+      "cwd": "/workspace/scratch/a3389e30a7c9/patch-tooling-validation",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "hookCases": [
+    {
+      "name": "hook-rejects-english-only",
+      "expectedAccepted": false,
+      "passed": true,
+      "beforeCommitCount": 0,
+      "afterCommitCount": 0,
+      "run": {
+        "argv": [
+          "git",
+          "-c",
+          "user.name=Devkit Validation",
+          "-c",
+          "user.email=devkit-validation@example.invalid",
+          "-c",
+          "commit.gpgsign=false",
+          "commit",
+          "--allow-empty",
+          "-m",
+          "feat(router): add routing"
+        ],
+        "cwd": "/workspace/scratch/a3389e30a7c9/patch-tooling-validation",
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "⧗   --- input ---\nfeat(router): add routing\n✖   提交消息至少包含一个汉字（标题、正文或页脚） [message-has-han]\n\n✖   found 1 problems, 0 warnings\nⓘ   Get help: https://github.com/conventional-changelog/commitlint/#what-is-commitlint\n\n"
+      }
+    },
+    {
+      "name": "hook-accepts-angular-han",
+      "expectedAccepted": true,
+      "passed": true,
+      "beforeCommitCount": 0,
+      "afterCommitCount": 1,
+      "run": {
+        "argv": [
+          "git",
+          "-c",
+          "user.name=Devkit Validation",
+          "-c",
+          "user.email=devkit-validation@example.invalid",
+          "-c",
+          "commit.gpgsign=false",
+          "commit",
+          "--allow-empty",
+          "-m",
+          "build(repo): 初始化工程与提交校验"
+        ],
+        "cwd": "/workspace/scratch/a3389e30a7c9/patch-tooling-validation",
+        "exitCode": 0,
+        "stdout": "[master (root-commit) 4211db8] build(repo): 初始化工程与提交校验\n",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "hook-rejects-invalid-type",
+      "expectedAccepted": false,
+      "passed": true,
+      "beforeCommitCount": 1,
+      "afterCommitCount": 1,
+      "run": {
+        "argv": [
+          "git",
+          "-c",
+          "user.name=Devkit Validation",
+          "-c",
+          "user.email=devkit-validation@example.invalid",
+          "-c",
+          "commit.gpgsign=false",
+          "commit",
+          "--allow-empty",
+          "-m",
+          "unknown(router): 新增路由"
+        ],
+        "cwd": "/workspace/scratch/a3389e30a7c9/patch-tooling-validation",
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "⧗   --- input ---\nunknown(router): 新增路由\n✖   type must be one of [build, ci, docs, feat, fix, perf, refactor, revert, style, test] [type-enum]\n\n✖   found 1 problems, 0 warnings\nⓘ   Get help: https://github.com/conventional-changelog/commitlint/#what-is-commitlint\n\n"
+      }
+    }
+  ],
+  "hookSummary": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0
+  },
+  "templateSha256": {
+    "commitlint.config.mjs": "e9b5b61e9e914d37077218189f3e450dba7756dbde3e352570b15cf00f1735a3",
+    "commit-msg": "8a28b97a26ce0b58dec307283406661d71b7319fcd866c17cead65722c66ae34",
+    "check-commit-policy.mjs": "00270e196ee64eb293de8ce6002c8d420fbd3a4f01beeab180abfad752095b76"
+  }
+}

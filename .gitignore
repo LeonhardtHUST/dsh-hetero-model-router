@@ -1,0 +1,9 @@
+node_modules/
+.pnpm-store/
+*.tgz
+.env
+.env.*
+coverage/
+.DS_Store
+*.log
+lib/**/*.map

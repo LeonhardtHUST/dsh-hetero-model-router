@@ -1,0 +1,5 @@
+# The heterogeneous router is one Host row. Its client half is served by the
+# package's ./client export and renders a real settings.section page.
+- insert:
+    - id: hetero-model-router
+      name: dsh-hetero-model-router

@@ -1,0 +1,79 @@
+{
+  "status": "passed",
+  "baseDevkit": "0.2",
+  "patchVersion": "0.2.1",
+  "preservedFiles": [
+    {
+      "path": "docs/DSH-Heterogeneous-Team-Agent-Handoff.md",
+      "sha256": "cc25f3bf29a790641ec27aa273d9c8d19b7677c6f20461d9614c06371d803349",
+      "matchesV02Bytes": true
+    },
+    {
+      "path": "docs/DSH-Heterogeneous-Team-Engineering-Plan.md",
+      "sha256": "67a22514993087bf349b5ade1fe89e89dd5fd60dbc8ce9dd92127c18a7c1f367",
+      "matchesV02Bytes": true
+    },
+    {
+      "path": "docs/DSH-Team-Plugin-Compatibility-Addendum.md",
+      "sha256": "508fa95410422be497b9c6d420b17536c7bb95ea2a611ede5df771d3fc0f15d0",
+      "matchesV02Bytes": true
+    },
+    {
+      "path": "offline-template/DSH-Heterogeneous-Team-Agent-Handoff.md",
+      "sha256": "cc25f3bf29a790641ec27aa273d9c8d19b7677c6f20461d9614c06371d803349",
+      "matchesV02Bytes": true
+    },
+    {
+      "path": "offline-template/DSH-Heterogeneous-Team-Engineering-Plan.md",
+      "sha256": "67a22514993087bf349b5ade1fe89e89dd5fd60dbc8ce9dd92127c18a7c1f367",
+      "matchesV02Bytes": true
+    },
+    {
+      "path": "offline-template/README.md",
+      "sha256": "c960981b5c5d9ea30076df40a762e4cc4aa2cf78b81a0496fcf70f5217ea0d51",
+      "matchesV02Bytes": true
+    },
+    {
+      "path": "offline-template/SHA256SUMS",
+      "sha256": "24f5a880be220fc999e87dc8c3ecd829ac571693a81bdef32225a8eb13d67e0e",
+      "matchesV02Bytes": true
+    },
+    {
+      "path": "offline-template/VALIDATION.md",
+      "sha256": "bdfc1746bf6ce6dd604edbf6c49ee4abac9beb55bd1f0d94fa30e413bdd262a3",
+      "matchesV02Bytes": true
+    },
+    {
+      "path": "offline-template/capabilities.synthetic.json",
+      "sha256": "03474577dbfa2fbf98270bdbe59d97343084575eac8670b8116b3d68164c6a5c",
+      "matchesV02Bytes": true
+    },
+    {
+      "path": "offline-template/demo.mjs",
+      "sha256": "32790b6bfb359de94f42091be91bfc5161d6cae926dc3bd4c69647eb3db03d1c",
+      "matchesV02Bytes": true
+    },
+    {
+      "path": "offline-template/policy.mjs",
+      "sha256": "18c3a4626f26014fee31a2a2bce775f6b727f4c544f25955362cfcce6909877d",
+      "matchesV02Bytes": true
+    },
+    {
+      "path": "offline-template/policy.test.mjs",
+      "sha256": "be7037edfd950172670be152594d1b18a24b21bb5b9e83a834c416bd8c11db9d",
+      "matchesV02Bytes": true
+    },
+    {
+      "path": "offline-template/presets.example.json",
+      "sha256": "e72b86912529f9de3808a46ef035d536842669f219e6c7f28f13cd7251889cb6",
+      "matchesV02Bytes": true
+    },
+    {
+      "path": "offline-template/source-lock.json",
+      "sha256": "ff3aa92e8831a058e4974b321223292faa6fd472dbd8c68d941c264365401a6c",
+      "matchesV02Bytes": true
+    }
+  ],
+  "productPolicyChanged": false,
+  "offlineImplementationChanged": false
+}

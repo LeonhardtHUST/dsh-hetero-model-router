@@ -1,0 +1,18 @@
+{
+  "fixtureOnly": true,
+  "warning": "SYNTHETIC FIXTURE ONLY. This file does not prove live model availability, credentials, Host permission, or upstream support. Replace with an authorized runtime snapshot before real integration.",
+  "models": [
+    {
+      "provider": "openai-codex",
+      "model": "gpt-6.1-sol",
+      "available": true,
+      "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"]
+    },
+    {
+      "provider": "dsh-opencode-go",
+      "model": "deepseek-v4.1-flash",
+      "available": true,
+      "reasoningEfforts": ["off", "low", "high", "max"]
+    }
+  ]
+}

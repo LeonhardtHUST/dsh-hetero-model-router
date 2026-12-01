@@ -1,0 +1,15 @@
+{
+  "team": "<stable-team-id-from-current-snapshot>",
+  "task": "<complete-task-brief-with-goal-constraints-and-file-paths>",
+  "provider": "dsh-opencode-go",
+  "model": "deepseek-v4.1-flash",
+  "reasoning_effort": "high",
+  "member_models": [
+    {
+      "expert": "<stable-expert-slug-in-this-team>",
+      "provider": "openai-codex",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "documents": [
+    {
+      "path": "docs/DSH-Heterogeneous-Team-Engineering-Plan.md",
+      "sha256": "67a22514993087bf349b5ade1fe89e89dd5fd60dbc8ce9dd92127c18a7c1f367",
+      "matchesOriginal": true
+    },
+    {
+      "path": "docs/DSH-Heterogeneous-Team-Agent-Handoff.md",
+      "sha256": "cc25f3bf29a790641ec27aa273d9c8d19b7677c6f20461d9614c06371d803349",
+      "matchesOriginal": true
+    },
+    {
+      "path": "docs/DSH-Team-Plugin-Compatibility-Addendum.md",
+      "sha256": "508fa95410422be497b9c6d420b17536c7bb95ea2a611ede5df771d3fc0f15d0",
+      "matchesOriginal": true
+    }
+  ]
+}

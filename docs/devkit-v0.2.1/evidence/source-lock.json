@@ -1,0 +1,857 @@
+{
+  "schemaVersion": 2,
+  "researchDate": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "evidenceMethod": "read-only git source inspection; pi-ai 1.3.0 npm catalog cross-check",
+  "productionStatus": "development-instructions-and-offline-reference",
+  "liveAccountCatalogQueried": false,
+  "liveModelCallsMade": false,
+  "repositories": [
+    {
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "versionOrTag": "0.2.3-alpha.3",
+      "commitTime": "2026-11-28T19:40:37+08:00"
+    },
+    {
+      "repository": "https://github.com/Duskriver/dsh-opencode-go",
+      "commit": "9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798",
+      "versionOrTag": "0.5.3",
+      "commitTime": "2026-11-30T21:14:40+08:00"
+    },
+    {
+      "repository": "https://github.com/earendil-works/pi",
+      "commit": "71023aec1546d6d677a65669c5665c0927ce0dd0",
+      "versionOrTag": "v1.3.0",
+      "commitTime": "2026-10-15T20:57:27+02:00"
+    },
+    {
+      "repository": "https://github.com/openai/codex",
+      "commit": "83545f351497540aa2ca4dffecdbc204fc8c0eb6",
+      "versionOrTag": null,
+      "commitTime": "2026-12-01T00:29:20Z"
+    },
+    {
+      "repository": "https://github.com/WSL043/dsh-codex-subscription",
+      "commit": "ccdeabfea440ae745ed86f7998b6586ad696e796",
+      "versionOrTag": "3.2.36",
+      "commitTime": "2026-11-28T23:19:17+09:00"
+    },
+    {
+      "repository": "https://github.com/bloodarea/dsh-agent-team-presets",
+      "commit": "b571eb5918a59ffd3536372e6ebb10f759cb60f6",
+      "versionOrTag": "0.3.6",
+      "commitTime": "2026-11-29T19:56:18+08:00"
+    },
+    {
+      "repository": "https://github.com/MichengAI/dsh-agency-agents",
+      "commit": "c26c8a760125be0da92c62941f999459733f3689",
+      "versionOrTag": "1.4.1",
+      "commitTime": "2026-11-29T20:37:11+08:00"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S01",
+      "url": "https://github.com/Duskriver/dsh-opencode-go/blob/9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798/src/contracts.ts#L7-L26",
+      "repository": "https://github.com/Duskriver/dsh-opencode-go",
+      "commit": "9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798",
+      "path": "src/contracts.ts",
+      "lines": {
+        "start": 7,
+        "end": 26
+      },
+      "fileSha256": "58a554beff0e393b0a0ce5e864f931412a8359f75873d2c7dfb0488e8a74725a"
+    },
+    {
+      "id": "S02",
+      "url": "https://github.com/Duskriver/dsh-opencode-go/blob/9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798/docs/advanced.en.md#L64-L71",
+      "repository": "https://github.com/Duskriver/dsh-opencode-go",
+      "commit": "9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798",
+      "path": "docs/advanced.en.md",
+      "lines": {
+        "start": 64,
+        "end": 71
+      },
+      "fileSha256": "4ef0baf3c1facd0fa9f4a9dedcb8c61108dbd7dc8f55879c2f2c8aad7366c89f"
+    },
+    {
+      "id": "S03",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/pnpm-lock.yaml#L16393-L16395",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "pnpm-lock.yaml",
+      "lines": {
+        "start": 16393,
+        "end": 16395
+      },
+      "fileSha256": "bf4326f3ba3ef97e99a2b4b3ee6c772d1e6576b937fb30089c5439ac564644b3"
+    },
+    {
+      "id": "S04",
+      "url": "https://github.com/earendil-works/pi/blob/71023aec1546d6d677a65669c5665c0927ce0dd0/packages/ai/scripts/generate-models.ts#L3152-L3174",
+      "repository": "https://github.com/earendil-works/pi",
+      "commit": "71023aec1546d6d677a65669c5665c0927ce0dd0",
+      "path": "packages/ai/scripts/generate-models.ts",
+      "lines": {
+        "start": 3152,
+        "end": 3174
+      },
+      "fileSha256": "c832361208bf21e3cff185b74cb843c1e6cbb621b32e72f5ca67f6c890e4c5e1"
+    },
+    {
+      "id": "S05",
+      "url": "https://github.com/openai/codex/blob/83545f351497540aa2ca4dffecdbc204fc8c0eb6/codex-rs/models-manager/models.json",
+      "repository": "https://github.com/openai/codex",
+      "commit": "83545f351497540aa2ca4dffecdbc204fc8c0eb6",
+      "path": "codex-rs/models-manager/models.json",
+      "lines": null,
+      "fileSha256": "d50b6749506d97e5f334dbabcb666eb1689f423cf3e88cfabdcf3c536b873068"
+    },
+    {
+      "id": "S06",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/preset/agent-preset-registry/src/definition.ts#L5-L10",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/preset/agent-preset-registry/src/definition.ts",
+      "lines": {
+        "start": 5,
+        "end": 10
+      },
+      "fileSha256": "d952da79acd930954b8d1667ffe692b1e5223f853127b5cbda6de7cf9cd76903"
+    },
+    {
+      "id": "S07",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/preset/agent-preset-registry/src/index.ts#L368-L387",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/preset/agent-preset-registry/src/index.ts",
+      "lines": {
+        "start": 368,
+        "end": 387
+      },
+      "fileSha256": "2f43b25d3c2feddd8581d92b7545a6c7940a9187d3580b9b66f91a19cc1f252e"
+    },
+    {
+      "id": "S08",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/subagent/tool-subagent/src/index.ts#L48-L106",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/subagent/tool-subagent/src/index.ts",
+      "lines": {
+        "start": 48,
+        "end": 106
+      },
+      "fileSha256": "e36b94227403f470dbf66b0b8c230b98e29e115eb1a5ab9766882b923ec9f260"
+    },
+    {
+      "id": "S09",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/subagent/tool-subagent/src/index.ts#L287-L357",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/subagent/tool-subagent/src/index.ts",
+      "lines": {
+        "start": 287,
+        "end": 357
+      },
+      "fileSha256": "e36b94227403f470dbf66b0b8c230b98e29e115eb1a5ab9766882b923ec9f260"
+    },
+    {
+      "id": "S10",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/subagent/tool-subagent/src/model-selection-settings.ts#L22-L69",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/subagent/tool-subagent/src/model-selection-settings.ts",
+      "lines": {
+        "start": 22,
+        "end": 69
+      },
+      "fileSha256": "7d51f1c06a17d8221dddde4b6108eda6c20d1b6c6a96cc7182a544a0940bc2a2"
+    },
+    {
+      "id": "S11",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/llm/llm/src/index.ts#L883-L894",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/llm/llm/src/index.ts",
+      "lines": {
+        "start": 883,
+        "end": 894
+      },
+      "fileSha256": "3ccfd6acd069aafbcbee4eb61453d0b91893ee703c847742bd1cfbbdeac41fb5"
+    },
+    {
+      "id": "S12",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/settings/settings/README.md#L12-L49",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/settings/settings/README.md",
+      "lines": {
+        "start": 12,
+        "end": 49
+      },
+      "fileSha256": "8859387a23e3081b6653c2529153e7b48ddb9a28428bb5872321a6242230e3b8"
+    },
+    {
+      "id": "S13",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/client/ui-settings/src/client/config-form-types.ts#L8-L74",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/client/ui-settings/src/client/config-form-types.ts",
+      "lines": {
+        "start": 8,
+        "end": 74
+      },
+      "fileSha256": "68384732dca9f586dffe0d3fa9b4e7b448ff23ca36f051840312f1e73fc6f75c"
+    },
+    {
+      "id": "S14",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/client/ui-settings/src/client/contract/slots.ts#L67-L88",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/client/ui-settings/src/client/contract/slots.ts",
+      "lines": {
+        "start": 67,
+        "end": 88
+      },
+      "fileSha256": "5db4a2ce059582b70e8bf00481e36b730ac5e61894a81f3ae40dd02b3936a1dc"
+    },
+    {
+      "id": "S15",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/core/agent/src/runtime-types.ts#L27-L71",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/core/agent/src/runtime-types.ts",
+      "lines": {
+        "start": 27,
+        "end": 71
+      },
+      "fileSha256": "2efd41d7b0e1c52d3b1cada23c4af63d9f6cd58f62812bdc9147bbfb282e3203"
+    },
+    {
+      "id": "S16",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/subagent/subagent-codex/src/index.ts#L34-L69",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/subagent/subagent-codex/src/index.ts",
+      "lines": {
+        "start": 34,
+        "end": 69
+      },
+      "fileSha256": "177d094a5c6426efa5353c11df54d34f405ad56a78b2f75f79f3fa3a3aedf460"
+    },
+    {
+      "id": "S17",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/llm/llm/src/index.ts#L419-L426",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/llm/llm/src/index.ts",
+      "lines": {
+        "start": 419,
+        "end": 426
+      },
+      "fileSha256": "3ccfd6acd069aafbcbee4eb61453d0b91893ee703c847742bd1cfbbdeac41fb5"
+    },
+    {
+      "id": "S18",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/bundle/web-app/presets/standard.patch.yml",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/bundle/web-app/presets/standard.patch.yml",
+      "lines": null,
+      "fileSha256": "c218f397bd59dc25064388c06e0940d21d6bf303bb8e2575c23eda283fbb6a2a"
+    },
+    {
+      "id": "S19",
+      "url": "https://github.com/Duskriver/dsh-opencode-go/blob/9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798/src/catalog.ts#L91-L239",
+      "repository": "https://github.com/Duskriver/dsh-opencode-go",
+      "commit": "9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798",
+      "path": "src/catalog.ts",
+      "lines": {
+        "start": 91,
+        "end": 239
+      },
+      "fileSha256": "b2272efa01888c9cb1128c8ab954982886c5e2bd34189f9dea66cd2187684bea"
+    },
+    {
+      "id": "S20",
+      "url": "https://github.com/Duskriver/dsh-opencode-go/blob/9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798/src/adapter.ts#L178-L190",
+      "repository": "https://github.com/Duskriver/dsh-opencode-go",
+      "commit": "9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798",
+      "path": "src/adapter.ts",
+      "lines": {
+        "start": 178,
+        "end": 190
+      },
+      "fileSha256": "885bb4d0fc2a117d9308a193d93dfddd4e0f0c9cb2e7620221a2b7922ad45d05"
+    },
+    {
+      "id": "S21",
+      "url": "https://github.com/Duskriver/dsh-opencode-go/blob/9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798/src/catalog.ts#L322-L410",
+      "repository": "https://github.com/Duskriver/dsh-opencode-go",
+      "commit": "9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798",
+      "path": "src/catalog.ts",
+      "lines": {
+        "start": 322,
+        "end": 410
+      },
+      "fileSha256": "b2272efa01888c9cb1128c8ab954982886c5e2bd34189f9dea66cd2187684bea"
+    },
+    {
+      "id": "S22",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/llm/llm/src/types.ts#L174-L195",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/llm/llm/src/types.ts",
+      "lines": {
+        "start": 174,
+        "end": 195
+      },
+      "fileSha256": "b85b16d51187060d3f0956be89a8a443b15561dd3747506cb12a3d474279897e"
+    },
+    {
+      "id": "S23",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/llm/llm-pi-ai/src/stream.ts#L18-L31",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/llm/llm-pi-ai/src/stream.ts",
+      "lines": {
+        "start": 18,
+        "end": 31
+      },
+      "fileSha256": "db1a34ef240c555d39cb4f0b61b5e80d6c028d63e5095b500d96e82395a47786"
+    },
+    {
+      "id": "S24",
+      "url": "https://github.com/Duskriver/dsh-opencode-go/blob/9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798/src/conversion.ts#L782-L801",
+      "repository": "https://github.com/Duskriver/dsh-opencode-go",
+      "commit": "9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798",
+      "path": "src/conversion.ts",
+      "lines": {
+        "start": 782,
+        "end": 801
+      },
+      "fileSha256": "11f1a1fc70c7ccad30eeb5ad4de3fda8593fc8c1f124693241c28849408cf025"
+    },
+    {
+      "id": "S25",
+      "url": "https://github.com/Duskriver/dsh-opencode-go/blob/9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798/docs/usage-analytics.md#L5-L41",
+      "repository": "https://github.com/Duskriver/dsh-opencode-go",
+      "commit": "9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798",
+      "path": "docs/usage-analytics.md",
+      "lines": {
+        "start": 5,
+        "end": 41
+      },
+      "fileSha256": "349f2f32cc5b6e76f35041bb32a7a4ef441ecdf7f44f5350f17f1e3a94523620"
+    },
+    {
+      "id": "S26",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/llm/token-meter/README.md",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/llm/token-meter/README.md",
+      "lines": null,
+      "fileSha256": "d1960ea489ff0f65643f157fe64416adbfaf3c6b2025e7b8a63fa75d6f9534c3"
+    },
+    {
+      "id": "S27",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/api/session-controller/src/commands.ts#L161-L196",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/api/session-controller/src/commands.ts",
+      "lines": {
+        "start": 161,
+        "end": 196
+      },
+      "fileSha256": "360cd718c179f2bd7d60b9d77edfe4840cd15d39c0129134b131e5e70c80f74d"
+    },
+    {
+      "id": "S28",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/subagent/subagent/src/child-agent.ts#L219-L277",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/subagent/subagent/src/child-agent.ts",
+      "lines": {
+        "start": 219,
+        "end": 277
+      },
+      "fileSha256": "f4460b85f1ccd611594d1f5a306dd070f9780c531b8924bca9575d06370afd70"
+    },
+    {
+      "id": "S29",
+      "url": "https://github.com/earendil-works/pi/blob/71023aec1546d6d677a65669c5665c0927ce0dd0/packages/ai/scripts/generate-models.ts#L1084-L1102",
+      "repository": "https://github.com/earendil-works/pi",
+      "commit": "71023aec1546d6d677a65669c5665c0927ce0dd0",
+      "path": "packages/ai/scripts/generate-models.ts",
+      "lines": {
+        "start": 1084,
+        "end": 1102
+      },
+      "fileSha256": "c832361208bf21e3cff185b74cb843c1e6cbb621b32e72f5ca67f6c890e4c5e1"
+    },
+    {
+      "id": "S30",
+      "url": "https://github.com/WSL043/dsh-codex-subscription/blob/ccdeabfea440ae745ed86f7998b6586ad696e796/src/index.js#L630-L646",
+      "repository": "https://github.com/WSL043/dsh-codex-subscription",
+      "commit": "ccdeabfea440ae745ed86f7998b6586ad696e796",
+      "path": "src/index.js",
+      "lines": {
+        "start": 630,
+        "end": 646
+      },
+      "fileSha256": "981edf69a4fe5d8b4b464a3c479cfd5cff3fab7873fb09ade6639d867ca24d64"
+    },
+    {
+      "id": "S31",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/core/agent-loop/src/agent.ts",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/core/agent-loop/src/agent.ts",
+      "lines": null,
+      "fileSha256": "cdd0124aa36f995bad8bce7ccb1f7c8b7645f2c4a98b13678348847b94506041"
+    },
+    {
+      "id": "S32",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/api/session-controller/src/agent.ts#L213-L234",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/api/session-controller/src/agent.ts",
+      "lines": {
+        "start": 213,
+        "end": 234
+      },
+      "fileSha256": "c733bb61e19f61799721adbe53531a3b2f5fe61051220bdb653370c3304e229d"
+    },
+    {
+      "id": "COMPAT_001",
+      "label": "T01：Team Presets package.json",
+      "url": "https://github.com/bloodarea/dsh-agent-team-presets/blob/b571eb5918a59ffd3536372e6ebb10f759cb60f6/package.json",
+      "repository": "https://github.com/bloodarea/dsh-agent-team-presets",
+      "commit": "b571eb5918a59ffd3536372e6ebb10f759cb60f6",
+      "path": "package.json",
+      "lines": null,
+      "fileSha256": "64d6f59ac9a7a158d427ec671d49ebc621b180b6f088af96be2f0cc7afcb148b",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    },
+    {
+      "id": "COMPAT_002",
+      "label": "T02：Team Presets 当前 README",
+      "url": "https://github.com/bloodarea/dsh-agent-team-presets/blob/b571eb5918a59ffd3536372e6ebb10f759cb60f6/README.md#L21-L69",
+      "repository": "https://github.com/bloodarea/dsh-agent-team-presets",
+      "commit": "b571eb5918a59ffd3536372e6ebb10f759cb60f6",
+      "path": "README.md",
+      "lines": {
+        "start": 21,
+        "end": 69
+      },
+      "fileSha256": "41679e2e12d271853d62394f5da642c9fd855e44bcaad14ed2b4d2fe854a9afe",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    },
+    {
+      "id": "COMPAT_003",
+      "label": "T03：成员与 Captain 类型",
+      "url": "https://github.com/bloodarea/dsh-agent-team-presets/blob/b571eb5918a59ffd3536372e6ebb10f759cb60f6/src/types.ts#L30-L90",
+      "repository": "https://github.com/bloodarea/dsh-agent-team-presets",
+      "commit": "b571eb5918a59ffd3536372e6ebb10f759cb60f6",
+      "path": "src/types.ts",
+      "lines": {
+        "start": 30,
+        "end": 90
+      },
+      "fileSha256": "7e5c2963c51bbc4ea468fb5a58a9e7a6a6a4222985369443bc81dd49abcdf7d6",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    },
+    {
+      "id": "COMPAT_004",
+      "label": "route 解析",
+      "url": "https://github.com/bloodarea/dsh-agent-team-presets/blob/b571eb5918a59ffd3536372e6ebb10f759cb60f6/src/presets.ts#L271-L294",
+      "repository": "https://github.com/bloodarea/dsh-agent-team-presets",
+      "commit": "b571eb5918a59ffd3536372e6ebb10f759cb60f6",
+      "path": "src/presets.ts",
+      "lines": {
+        "start": 271,
+        "end": 294
+      },
+      "fileSha256": "29fb351a73f0777a9e31d67eb7b3e749282462f13ce064155d4233444dc750d3",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    },
+    {
+      "id": "COMPAT_005",
+      "label": "成员设置 UI",
+      "url": "https://github.com/bloodarea/dsh-agent-team-presets/blob/b571eb5918a59ffd3536372e6ebb10f759cb60f6/src/client/TeamAgentView.tsx#L366-L392",
+      "repository": "https://github.com/bloodarea/dsh-agent-team-presets",
+      "commit": "b571eb5918a59ffd3536372e6ebb10f759cb60f6",
+      "path": "src/client/TeamAgentView.tsx",
+      "lines": {
+        "start": 366,
+        "end": 392
+      },
+      "fileSha256": "722080f53cc4229d852aacc001e02c558c39af5dcd15fdbac55e43f38bbd8518",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    },
+    {
+      "id": "COMPAT_006",
+      "label": "T04：成员创建",
+      "url": "https://github.com/bloodarea/dsh-agent-team-presets/blob/b571eb5918a59ffd3536372e6ebb10f759cb60f6/src/application.ts#L407-L548",
+      "repository": "https://github.com/bloodarea/dsh-agent-team-presets",
+      "commit": "b571eb5918a59ffd3536372e6ebb10f759cb60f6",
+      "path": "src/application.ts",
+      "lines": {
+        "start": 407,
+        "end": 548
+      },
+      "fileSha256": "67e4c99395c9499c742d5a4860828e25a633030b34251e1faacd1fbca1e869ac",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    },
+    {
+      "id": "COMPAT_007",
+      "label": "T05：快照模型应用",
+      "url": "https://github.com/bloodarea/dsh-agent-team-presets/blob/b571eb5918a59ffd3536372e6ebb10f759cb60f6/src/member-runtime.ts#L589-L630",
+      "repository": "https://github.com/bloodarea/dsh-agent-team-presets",
+      "commit": "b571eb5918a59ffd3536372e6ebb10f759cb60f6",
+      "path": "src/member-runtime.ts",
+      "lines": {
+        "start": 589,
+        "end": 630
+      },
+      "fileSha256": "af28f3879b99b84b8ab9a7087ad4d60fc0d2ec30de55f9b4f29d4b2d7f0d5189",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    },
+    {
+      "id": "COMPAT_008",
+      "label": "T06：运行时架构",
+      "url": "https://github.com/bloodarea/dsh-agent-team-presets/blob/b571eb5918a59ffd3536372e6ebb10f759cb60f6/docs/developer/architecture.md#L9-L18",
+      "repository": "https://github.com/bloodarea/dsh-agent-team-presets",
+      "commit": "b571eb5918a59ffd3536372e6ebb10f759cb60f6",
+      "path": "docs/developer/architecture.md",
+      "lines": {
+        "start": 9,
+        "end": 18
+      },
+      "fileSha256": "0a352aa0843409586a48eccbfb96bfd4b2fc979b4cf5271b629fd0e7cdfaf48e",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    },
+    {
+      "id": "COMPAT_009",
+      "label": "T07：工具 guard",
+      "url": "https://github.com/bloodarea/dsh-agent-team-presets/blob/b571eb5918a59ffd3536372e6ebb10f759cb60f6/src/tool-policy.ts#L156-L195",
+      "repository": "https://github.com/bloodarea/dsh-agent-team-presets",
+      "commit": "b571eb5918a59ffd3536372e6ebb10f759cb60f6",
+      "path": "src/tool-policy.ts",
+      "lines": {
+        "start": 156,
+        "end": 195
+      },
+      "fileSha256": "dc3511169abed52b0ac98dad795833fe2ec8d484af096b46b21c3538502efd65",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    },
+    {
+      "id": "COMPAT_010",
+      "label": "T08：可选卡片集成",
+      "url": "https://github.com/bloodarea/dsh-agent-team-presets/blob/b571eb5918a59ffd3536372e6ebb10f759cb60f6/docs/guide/integrations.md#L1-L32",
+      "repository": "https://github.com/bloodarea/dsh-agent-team-presets",
+      "commit": "b571eb5918a59ffd3536372e6ebb10f759cb60f6",
+      "path": "docs/guide/integrations.md",
+      "lines": {
+        "start": 1,
+        "end": 32
+      },
+      "fileSha256": "2fa2aa30564a3c4b138d63e8c9a572009706e701325b26bded99db78b1d23d37",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    },
+    {
+      "id": "COMPAT_011",
+      "label": "T09：模型证据与兼容版本说明",
+      "url": "https://github.com/bloodarea/dsh-agent-team-presets/blob/b571eb5918a59ffd3536372e6ebb10f759cb60f6/docs/reference/troubleshooting.md#L19-L46",
+      "repository": "https://github.com/bloodarea/dsh-agent-team-presets",
+      "commit": "b571eb5918a59ffd3536372e6ebb10f759cb60f6",
+      "path": "docs/reference/troubleshooting.md",
+      "lines": {
+        "start": 19,
+        "end": 46
+      },
+      "fileSha256": "0b91a706cac96310f55d7dc3755c1a0bf52692755cc9c17a07adf47ef1a59e9b",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    },
+    {
+      "id": "COMPAT_012",
+      "label": "A01：Agency package.json",
+      "url": "https://github.com/MichengAI/dsh-agency-agents/blob/c26c8a760125be0da92c62941f999459733f3689/package.json",
+      "repository": "https://github.com/MichengAI/dsh-agency-agents",
+      "commit": "c26c8a760125be0da92c62941f999459733f3689",
+      "path": "package.json",
+      "lines": null,
+      "fileSha256": "39d0535d262a122180a9d4c56d5453bf0b9c4433a2a8354a17db6fd90b0fda84",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    },
+    {
+      "id": "COMPAT_013",
+      "label": "A02：Agency 1.4.0–1.4.1 变更",
+      "url": "https://github.com/MichengAI/dsh-agency-agents/blob/c26c8a760125be0da92c62941f999459733f3689/CHANGELOG.md#L3-L16",
+      "repository": "https://github.com/MichengAI/dsh-agency-agents",
+      "commit": "c26c8a760125be0da92c62941f999459733f3689",
+      "path": "CHANGELOG.md",
+      "lines": {
+        "start": 3,
+        "end": 16
+      },
+      "fileSha256": "86d42b6bbf8d36260e5c95cd87dff4f232ac7efb0c6d6cbd92fdf2636b6a4b43",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    },
+    {
+      "id": "COMPAT_014",
+      "label": "A03：单专家与批量工具",
+      "url": "https://github.com/MichengAI/dsh-agency-agents/blob/c26c8a760125be0da92c62941f999459733f3689/src/index.ts#L1118-L1205",
+      "repository": "https://github.com/MichengAI/dsh-agency-agents",
+      "commit": "c26c8a760125be0da92c62941f999459733f3689",
+      "path": "src/index.ts",
+      "lines": {
+        "start": 1118,
+        "end": 1205
+      },
+      "fileSha256": "695463cbf9400e287d4ec235eb3582d7af696c18068541954fdd82838de48c79",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    },
+    {
+      "id": "COMPAT_015",
+      "label": "团队 member_models",
+      "url": "https://github.com/MichengAI/dsh-agency-agents/blob/c26c8a760125be0da92c62941f999459733f3689/src/index.ts#L1262-L1321",
+      "repository": "https://github.com/MichengAI/dsh-agency-agents",
+      "commit": "c26c8a760125be0da92c62941f999459733f3689",
+      "path": "src/index.ts",
+      "lines": {
+        "start": 1262,
+        "end": 1321
+      },
+      "fileSha256": "695463cbf9400e287d4ec235eb3582d7af696c18068541954fdd82838de48c79",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    },
+    {
+      "id": "COMPAT_016",
+      "label": "A04：模型选择授权与预检",
+      "url": "https://github.com/MichengAI/dsh-agency-agents/blob/c26c8a760125be0da92c62941f999459733f3689/src/model-selection.ts#L262-L377",
+      "repository": "https://github.com/MichengAI/dsh-agency-agents",
+      "commit": "c26c8a760125be0da92c62941f999459733f3689",
+      "path": "src/model-selection.ts",
+      "lines": {
+        "start": 262,
+        "end": 377
+      },
+      "fileSha256": "5ae7775b2a26172aca044ccd48aad710908d10c5e6a2f1c593da5862126c04a0",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    },
+    {
+      "id": "COMPAT_017",
+      "label": "A05：原生团队创建、复用及回执",
+      "url": "https://github.com/MichengAI/dsh-agency-agents/blob/c26c8a760125be0da92c62941f999459733f3689/src/team-engine.ts#L218-L294",
+      "repository": "https://github.com/MichengAI/dsh-agency-agents",
+      "commit": "c26c8a760125be0da92c62941f999459733f3689",
+      "path": "src/team-engine.ts",
+      "lines": {
+        "start": 218,
+        "end": 294
+      },
+      "fileSha256": "592fbfeacf1b3c26c17a266bcb2dcfe6fcaf112637fc2cbcde9eab3f9582c0d1",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    },
+    {
+      "id": "COMPAT_018",
+      "label": "A06：团队执行池",
+      "url": "https://github.com/MichengAI/dsh-agency-agents/blob/c26c8a760125be0da92c62941f999459733f3689/src/team-runtime.ts#L87-L118",
+      "repository": "https://github.com/MichengAI/dsh-agency-agents",
+      "commit": "c26c8a760125be0da92c62941f999459733f3689",
+      "path": "src/team-runtime.ts",
+      "lines": {
+        "start": 87,
+        "end": 118
+      },
+      "fileSha256": "54a6457697a1bd41c91cc08c5742021c106cb961911d8f60861367531c1a5a13",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    },
+    {
+      "id": "COMPAT_019",
+      "label": "A07：持久团队 schema 与启用快照",
+      "url": "https://github.com/MichengAI/dsh-agency-agents/blob/c26c8a760125be0da92c62941f999459733f3689/src/team-contract.ts#L32-L90",
+      "repository": "https://github.com/MichengAI/dsh-agency-agents",
+      "commit": "c26c8a760125be0da92c62941f999459733f3689",
+      "path": "src/team-contract.ts",
+      "lines": {
+        "start": 32,
+        "end": 90
+      },
+      "fileSha256": "193b930da29ab729f82f7ac442f8c0e4beebc9db420b9ceafd68dd53e401bd9a",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    },
+    {
+      "id": "COMPAT_020",
+      "label": "A08：库服务注册",
+      "url": "https://github.com/MichengAI/dsh-agency-agents/blob/c26c8a760125be0da92c62941f999459733f3689/src/index.ts#L911-L923",
+      "repository": "https://github.com/MichengAI/dsh-agency-agents",
+      "commit": "c26c8a760125be0da92c62941f999459733f3689",
+      "path": "src/index.ts",
+      "lines": {
+        "start": 911,
+        "end": 923
+      },
+      "fileSha256": "695463cbf9400e287d4ec235eb3582d7af696c18068541954fdd82838de48c79",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    },
+    {
+      "id": "COMPAT_021",
+      "label": "Remote 团队与目录",
+      "url": "https://github.com/MichengAI/dsh-agency-agents/blob/c26c8a760125be0da92c62941f999459733f3689/src/remote.ts#L59-L81",
+      "repository": "https://github.com/MichengAI/dsh-agency-agents",
+      "commit": "c26c8a760125be0da92c62941f999459733f3689",
+      "path": "src/remote.ts",
+      "lines": {
+        "start": 59,
+        "end": 81
+      },
+      "fileSha256": "f5dc2c1ccda0b856b23de94c4cea40bc76f9b47d9cee8cd1d4c1263aeb270ae4",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    },
+    {
+      "id": "COMPAT_022",
+      "label": "A09：插件 Config",
+      "url": "https://github.com/MichengAI/dsh-agency-agents/blob/c26c8a760125be0da92c62941f999459733f3689/src/index.ts#L242-L300",
+      "repository": "https://github.com/MichengAI/dsh-agency-agents",
+      "commit": "c26c8a760125be0da92c62941f999459733f3689",
+      "path": "src/index.ts",
+      "lines": {
+        "start": 242,
+        "end": 300
+      },
+      "fileSha256": "695463cbf9400e287d4ec235eb3582d7af696c18068541954fdd82838de48c79",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    },
+    {
+      "id": "COMPAT_023",
+      "label": "A10：Agency 委派工具范围",
+      "url": "https://github.com/MichengAI/dsh-agency-agents/blob/c26c8a760125be0da92c62941f999459733f3689/src/team-engine.ts#L13-L108",
+      "repository": "https://github.com/MichengAI/dsh-agency-agents",
+      "commit": "c26c8a760125be0da92c62941f999459733f3689",
+      "path": "src/team-engine.ts",
+      "lines": {
+        "start": 13,
+        "end": 108
+      },
+      "fileSha256": "592fbfeacf1b3c26c17a266bcb2dcfe6fcaf112637fc2cbcde9eab3f9582c0d1",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    },
+    {
+      "id": "COMPAT_024",
+      "label": "H01：DSH manifest prerelease 兼容算法",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/boot/app-boot/src/plugin-compatibility.ts#L51-L76",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/boot/app-boot/src/plugin-compatibility.ts",
+      "lines": {
+        "start": 51,
+        "end": 76
+      },
+      "fileSha256": "3aaddccc788734dbcea920f078ae7f8209f57b3330e8431d2f4a5936cf65558f",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    },
+    {
+      "id": "COMPAT_025",
+      "label": "H02：startActivation 请求契约",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/subagent/subagent/src/types.ts#L152-L198",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/subagent/subagent/src/types.ts",
+      "lines": {
+        "start": 152,
+        "end": 198
+      },
+      "fileSha256": "fbb07846f37a6d37d9dc09f52c08f304081ee89696c2de25f8a348d342575f84",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    },
+    {
+      "id": "COMPAT_026",
+      "label": "H03：工具 pre-execute 契约",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/core/tools/src/contracts.ts#L381-L394",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/core/tools/src/contracts.ts",
+      "lines": {
+        "start": 381,
+        "end": 394
+      },
+      "fileSha256": "d1bb40dcfcd8a14b1cbe3f2e2f938f1b9249addeda8e7942406f1dfd200f3f2b",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    },
+    {
+      "id": "COMPAT_027",
+      "label": "工具执行管道",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/core/tools/src/index.ts#L486-L525",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/core/tools/src/index.ts",
+      "lines": {
+        "start": 486,
+        "end": 525
+      },
+      "fileSha256": "a7693d4c97913d06d9bc966c69367de691ad17a6d62d64cebc6da3d6ed79cfe9",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    },
+    {
+      "id": "COMPAT_028",
+      "label": "H04：llm/stream 只读请求契约",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/llm/llm/src/index.ts#L65-L78",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/llm/llm/src/index.ts",
+      "lines": {
+        "start": 65,
+        "end": 78
+      },
+      "fileSha256": "3ccfd6acd069aafbcbee4eb61453d0b91893ee703c847742bd1cfbbdeac41fb5",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    },
+    {
+      "id": "COMPAT_029",
+      "label": "H05：本地子代理创建与初始化",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/subagent/subagent/src/manager.ts#L347-L432",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/subagent/subagent/src/manager.ts",
+      "lines": {
+        "start": 347,
+        "end": 432
+      },
+      "fileSha256": "1e7fb34b3c00a8efdc17ce842cdf02978bf7ac2ea77f0f9eb1933fb9d202e6bc",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    },
+    {
+      "id": "COMPAT_030",
+      "label": "H06：Host 原子容量预留",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/subagent/subagent/src/activation.ts#L15-L40",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/subagent/subagent/src/activation.ts",
+      "lines": {
+        "start": 15,
+        "end": 40
+      },
+      "fileSha256": "afada80de99cdd27af031243fa451fafebb22de90b06968809937ecefcf8d8c1",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    },
+    {
+      "id": "COMPAT_031",
+      "label": "创建门禁和维护性恢复",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/subagent/subagent/src/manager.ts#L889-L904",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/subagent/subagent/src/manager.ts",
+      "lines": {
+        "start": 889,
+        "end": 904
+      },
+      "fileSha256": "1e7fb34b3c00a8efdc17ce842cdf02978bf7ac2ea77f0f9eb1933fb9d202e6bc",
+      "sourceDocument": "docs/DSH-Team-Plugin-Compatibility-Addendum.md"
+    }
+  ],
+  "packageVersion": "0.2",
+  "sourceLockScope": "original engineering plan plus third-party compatibility addendum"
+}

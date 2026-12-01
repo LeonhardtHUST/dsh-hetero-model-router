@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "kind": "project-development-team-design",
+  "status": "design-not-a-dsh-config-schema",
+  "project": {
+    "name": "dsh-hetero-model-router",
+    "workingDirectory": "/mnt/d/Projects/GitHub/dsh-hetero-model-router"
+  },
+  "scope": "agents-implementing-the-plugin",
+  "main": {
+    "provider": "dsh-opencode-go",
+    "model": "deepseek-v4.1-flash",
+    "reasoningEffort": "max"
+  },
+  "allowedChildren": [
+    {
+      "toolName": "dev_flash_low",
+      "provider": "dsh-opencode-go",
+      "model": "deepseek-v4.1-flash",
+      "reasoningEffort": "low",
+      "tasks": [
+        "bounded-source-evidence",
+        "documentation-alignment",
+        "run-approved-checks",
+        "mechanical-edits-with-frozen-contract"
+      ]
+    },
+    {
+      "toolName": "dev_flash_high",
+      "provider": "dsh-opencode-go",
+      "model": "deepseek-v4.1-flash",
+      "reasoningEffort": "high",
+      "tasks": [
+        "bounded-module-implementation",
+        "behavior-tests",
+        "complex-evidence-review",
+        "independent-read-only-review"
+      ]
+    }
+  ],
+  "mainOnly": [
+    "architecture",
+    "public-contracts",
+    "permission-budget-lifecycle-decisions",
+    "dependency-and-lockfile-writes",
+    "integration",
+    "final-acceptance"
+  ],
+  "dispatch": {
+    "owner": "main",
+    "childMayDelegate": false,
+    "explicitEffortRequired": true,
+    "automaticModelFallback": false,
+    "recommendedConcurrentChildren": 2,
+    "maxDepth": 1,
+    "escalation": [
+      "low returns checkpoint to main; main may dispatch high",
+      "high returns cross-module decisions to main"
+    ]
+  },
+  "verification": {
+    "actualRouteEvidenceRequired": true,
+    "capabilityFailure": "blocked-no-silent-substitution",
+    "liveValidationStatus": "not-run"
+  },
+  "productPresetPolicy": "retain-v0.2-codex-flash-three-tiers"
+}

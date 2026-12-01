@@ -1,0 +1,31 @@
+# DSH plugin-entry fragment for the DEVELOPMENT agent composition.
+# Merge into its actual plugin list (or delegation group's config list).
+# Requires the existing spawn backend, LLM provider and suitable worker tools.
+# Root Session selection is separate: dsh-opencode-go/deepseek-v4.1-flash/max.
+# Audit/disable other development delegation paths in the actual profile.
+# Source fields: DSH 841f76d3c51966375ebed9b25512ebce4ac02079,
+# packages/subagent/tool-subagent/src/index.ts Config.
+- id: dev-flash-low
+  name: '@deepseek-ai/dsh-tool-subagent'
+  config:
+    provider: spawn
+    toolName: dev_flash_low
+    modelSelection: false
+    modelDiscovery: false
+    agentOptions:
+      provider: dsh-opencode-go
+      model: deepseek-v4.1-flash
+      reasoningEffort: low
+    maxDepth: 1
+- id: dev-flash-high
+  name: '@deepseek-ai/dsh-tool-subagent'
+  config:
+    provider: spawn
+    toolName: dev_flash_high
+    modelSelection: false
+    modelDiscovery: false
+    agentOptions:
+      provider: dsh-opencode-go
+      model: deepseek-v4.1-flash
+      reasoningEffort: high
+    maxDepth: 1

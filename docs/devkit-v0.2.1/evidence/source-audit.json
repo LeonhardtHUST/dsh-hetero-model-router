@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "method": "git show of pinned commit followed by full-file SHA-256 and line-range validation",
+  "repositoryCount": 7,
+  "sourceEntryCount": 63,
+  "originalSourceEntries": 32,
+  "compatibilitySourceEntries": 31,
+  "liveModelCallsMade": false
+}

@@ -1,0 +1,22 @@
+{
+  "kind": "manifest-gate-only",
+  "actualPluginLoadTested": false,
+  "results": [
+    {
+      "package": "dsh-agent-team-presets",
+      "version": "0.3.6",
+      "runtime": "0.2.3-alpha.3",
+      "range": ">=0.2.2-rc.5 <0.3.0",
+      "includePrerelease": true,
+      "passed": true
+    },
+    {
+      "package": "@michengai/dsh-agency-agents",
+      "version": "1.4.1",
+      "runtime": "0.2.3-alpha.3",
+      "range": ">=0.2.2-rc.2 <0.3.0-0",
+      "includePrerelease": true,
+      "passed": true
+    }
+  ]
+}

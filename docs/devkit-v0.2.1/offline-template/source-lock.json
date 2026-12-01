@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "researchDate": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "evidenceMethod": "read-only git source inspection; pi-ai 1.3.0 npm catalog cross-check",
+  "productionStatus": "engineering-plan-and-offline-reference",
+  "liveAccountCatalogQueried": false,
+  "liveModelCallsMade": false,
+  "repositories": [
+    {
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "versionOrTag": "0.2.3-alpha.3",
+      "commitTime": "2026-11-28T19:40:37+08:00"
+    },
+    {
+      "repository": "https://github.com/Duskriver/dsh-opencode-go",
+      "commit": "9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798",
+      "versionOrTag": "0.5.3",
+      "commitTime": "2026-11-30T21:14:40+08:00"
+    },
+    {
+      "repository": "https://github.com/earendil-works/pi",
+      "commit": "71023aec1546d6d677a65669c5665c0927ce0dd0",
+      "versionOrTag": "v1.3.0",
+      "commitTime": "2026-10-15T20:57:27+02:00"
+    },
+    {
+      "repository": "https://github.com/openai/codex",
+      "commit": "83545f351497540aa2ca4dffecdbc204fc8c0eb6",
+      "versionOrTag": null,
+      "commitTime": "2026-12-01T00:29:20Z"
+    },
+    {
+      "repository": "https://github.com/WSL043/dsh-codex-subscription",
+      "commit": "ccdeabfea440ae745ed86f7998b6586ad696e796",
+      "versionOrTag": "3.2.36",
+      "commitTime": "2026-11-28T23:19:17+09:00"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S01",
+      "url": "https://github.com/Duskriver/dsh-opencode-go/blob/9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798/src/contracts.ts#L7-L26",
+      "repository": "https://github.com/Duskriver/dsh-opencode-go",
+      "commit": "9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798",
+      "path": "src/contracts.ts",
+      "lines": {
+        "start": 7,
+        "end": 26
+      },
+      "fileSha256": "58a554beff0e393b0a0ce5e864f931412a8359f75873d2c7dfb0488e8a74725a"
+    },
+    {
+      "id": "S02",
+      "url": "https://github.com/Duskriver/dsh-opencode-go/blob/9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798/docs/advanced.en.md#L64-L71",
+      "repository": "https://github.com/Duskriver/dsh-opencode-go",
+      "commit": "9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798",
+      "path": "docs/advanced.en.md",
+      "lines": {
+        "start": 64,
+        "end": 71
+      },
+      "fileSha256": "4ef0baf3c1facd0fa9f4a9dedcb8c61108dbd7dc8f55879c2f2c8aad7366c89f"
+    },
+    {
+      "id": "S03",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/pnpm-lock.yaml#L16393-L16395",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "pnpm-lock.yaml",
+      "lines": {
+        "start": 16393,
+        "end": 16395
+      },
+      "fileSha256": "bf4326f3ba3ef97e99a2b4b3ee6c772d1e6576b937fb30089c5439ac564644b3"
+    },
+    {
+      "id": "S04",
+      "url": "https://github.com/earendil-works/pi/blob/71023aec1546d6d677a65669c5665c0927ce0dd0/packages/ai/scripts/generate-models.ts#L3152-L3174",
+      "repository": "https://github.com/earendil-works/pi",
+      "commit": "71023aec1546d6d677a65669c5665c0927ce0dd0",
+      "path": "packages/ai/scripts/generate-models.ts",
+      "lines": {
+        "start": 3152,
+        "end": 3174
+      },
+      "fileSha256": "c832361208bf21e3cff185b74cb843c1e6cbb621b32e72f5ca67f6c890e4c5e1"
+    },
+    {
+      "id": "S05",
+      "url": "https://github.com/openai/codex/blob/83545f351497540aa2ca4dffecdbc204fc8c0eb6/codex-rs/models-manager/models.json",
+      "repository": "https://github.com/openai/codex",
+      "commit": "83545f351497540aa2ca4dffecdbc204fc8c0eb6",
+      "path": "codex-rs/models-manager/models.json",
+      "lines": null,
+      "fileSha256": "d50b6749506d97e5f334dbabcb666eb1689f423cf3e88cfabdcf3c536b873068"
+    },
+    {
+      "id": "S06",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/preset/agent-preset-registry/src/definition.ts#L5-L10",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/preset/agent-preset-registry/src/definition.ts",
+      "lines": {
+        "start": 5,
+        "end": 10
+      },
+      "fileSha256": "d952da79acd930954b8d1667ffe692b1e5223f853127b5cbda6de7cf9cd76903"
+    },
+    {
+      "id": "S07",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/preset/agent-preset-registry/src/index.ts#L368-L387",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/preset/agent-preset-registry/src/index.ts",
+      "lines": {
+        "start": 368,
+        "end": 387
+      },
+      "fileSha256": "2f43b25d3c2feddd8581d92b7545a6c7940a9187d3580b9b66f91a19cc1f252e"
+    },
+    {
+      "id": "S08",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/subagent/tool-subagent/src/index.ts#L48-L106",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/subagent/tool-subagent/src/index.ts",
+      "lines": {
+        "start": 48,
+        "end": 106
+      },
+      "fileSha256": "e36b94227403f470dbf66b0b8c230b98e29e115eb1a5ab9766882b923ec9f260"
+    },
+    {
+      "id": "S09",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/subagent/tool-subagent/src/index.ts#L287-L357",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/subagent/tool-subagent/src/index.ts",
+      "lines": {
+        "start": 287,
+        "end": 357
+      },
+      "fileSha256": "e36b94227403f470dbf66b0b8c230b98e29e115eb1a5ab9766882b923ec9f260"
+    },
+    {
+      "id": "S10",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/subagent/tool-subagent/src/model-selection-settings.ts#L22-L69",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/subagent/tool-subagent/src/model-selection-settings.ts",
+      "lines": {
+        "start": 22,
+        "end": 69
+      },
+      "fileSha256": "7d51f1c06a17d8221dddde4b6108eda6c20d1b6c6a96cc7182a544a0940bc2a2"
+    },
+    {
+      "id": "S11",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/llm/llm/src/index.ts#L883-L894",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/llm/llm/src/index.ts",
+      "lines": {
+        "start": 883,
+        "end": 894
+      },
+      "fileSha256": "3ccfd6acd069aafbcbee4eb61453d0b91893ee703c847742bd1cfbbdeac41fb5"
+    },
+    {
+      "id": "S12",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/settings/settings/README.md#L12-L49",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/settings/settings/README.md",
+      "lines": {
+        "start": 12,
+        "end": 49
+      },
+      "fileSha256": "8859387a23e3081b6653c2529153e7b48ddb9a28428bb5872321a6242230e3b8"
+    },
+    {
+      "id": "S13",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/client/ui-settings/src/client/config-form-types.ts#L8-L74",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/client/ui-settings/src/client/config-form-types.ts",
+      "lines": {
+        "start": 8,
+        "end": 74
+      },
+      "fileSha256": "68384732dca9f586dffe0d3fa9b4e7b448ff23ca36f051840312f1e73fc6f75c"
+    },
+    {
+      "id": "S14",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/client/ui-settings/src/client/contract/slots.ts#L67-L88",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/client/ui-settings/src/client/contract/slots.ts",
+      "lines": {
+        "start": 67,
+        "end": 88
+      },
+      "fileSha256": "5db4a2ce059582b70e8bf00481e36b730ac5e61894a81f3ae40dd02b3936a1dc"
+    },
+    {
+      "id": "S15",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/core/agent/src/runtime-types.ts#L27-L71",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/core/agent/src/runtime-types.ts",
+      "lines": {
+        "start": 27,
+        "end": 71
+      },
+      "fileSha256": "2efd41d7b0e1c52d3b1cada23c4af63d9f6cd58f62812bdc9147bbfb282e3203"
+    },
+    {
+      "id": "S16",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/subagent/subagent-codex/src/index.ts#L34-L69",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/subagent/subagent-codex/src/index.ts",
+      "lines": {
+        "start": 34,
+        "end": 69
+      },
+      "fileSha256": "177d094a5c6426efa5353c11df54d34f405ad56a78b2f75f79f3fa3a3aedf460"
+    },
+    {
+      "id": "S17",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/llm/llm/src/index.ts#L419-L426",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/llm/llm/src/index.ts",
+      "lines": {
+        "start": 419,
+        "end": 426
+      },
+      "fileSha256": "3ccfd6acd069aafbcbee4eb61453d0b91893ee703c847742bd1cfbbdeac41fb5"
+    },
+    {
+      "id": "S18",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/bundle/web-app/presets/standard.patch.yml",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/bundle/web-app/presets/standard.patch.yml",
+      "lines": null,
+      "fileSha256": "c218f397bd59dc25064388c06e0940d21d6bf303bb8e2575c23eda283fbb6a2a"
+    },
+    {
+      "id": "S19",
+      "url": "https://github.com/Duskriver/dsh-opencode-go/blob/9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798/src/catalog.ts#L91-L239",
+      "repository": "https://github.com/Duskriver/dsh-opencode-go",
+      "commit": "9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798",
+      "path": "src/catalog.ts",
+      "lines": {
+        "start": 91,
+        "end": 239
+      },
+      "fileSha256": "b2272efa01888c9cb1128c8ab954982886c5e2bd34189f9dea66cd2187684bea"
+    },
+    {
+      "id": "S20",
+      "url": "https://github.com/Duskriver/dsh-opencode-go/blob/9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798/src/adapter.ts#L178-L190",
+      "repository": "https://github.com/Duskriver/dsh-opencode-go",
+      "commit": "9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798",
+      "path": "src/adapter.ts",
+      "lines": {
+        "start": 178,
+        "end": 190
+      },
+      "fileSha256": "885bb4d0fc2a117d9308a193d93dfddd4e0f0c9cb2e7620221a2b7922ad45d05"
+    },
+    {
+      "id": "S21",
+      "url": "https://github.com/Duskriver/dsh-opencode-go/blob/9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798/src/catalog.ts#L322-L410",
+      "repository": "https://github.com/Duskriver/dsh-opencode-go",
+      "commit": "9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798",
+      "path": "src/catalog.ts",
+      "lines": {
+        "start": 322,
+        "end": 410
+      },
+      "fileSha256": "b2272efa01888c9cb1128c8ab954982886c5e2bd34189f9dea66cd2187684bea"
+    },
+    {
+      "id": "S22",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/llm/llm/src/types.ts#L174-L195",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/llm/llm/src/types.ts",
+      "lines": {
+        "start": 174,
+        "end": 195
+      },
+      "fileSha256": "b85b16d51187060d3f0956be89a8a443b15561dd3747506cb12a3d474279897e"
+    },
+    {
+      "id": "S23",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/llm/llm-pi-ai/src/stream.ts#L18-L31",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/llm/llm-pi-ai/src/stream.ts",
+      "lines": {
+        "start": 18,
+        "end": 31
+      },
+      "fileSha256": "db1a34ef240c555d39cb4f0b61b5e80d6c028d63e5095b500d96e82395a47786"
+    },
+    {
+      "id": "S24",
+      "url": "https://github.com/Duskriver/dsh-opencode-go/blob/9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798/src/conversion.ts#L782-L801",
+      "repository": "https://github.com/Duskriver/dsh-opencode-go",
+      "commit": "9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798",
+      "path": "src/conversion.ts",
+      "lines": {
+        "start": 782,
+        "end": 801
+      },
+      "fileSha256": "11f1a1fc70c7ccad30eeb5ad4de3fda8593fc8c1f124693241c28849408cf025"
+    },
+    {
+      "id": "S25",
+      "url": "https://github.com/Duskriver/dsh-opencode-go/blob/9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798/docs/usage-analytics.md#L5-L41",
+      "repository": "https://github.com/Duskriver/dsh-opencode-go",
+      "commit": "9c241db57b8ef2d55bfd7506ee5e3fdee7f1f798",
+      "path": "docs/usage-analytics.md",
+      "lines": {
+        "start": 5,
+        "end": 41
+      },
+      "fileSha256": "349f2f32cc5b6e76f35041bb32a7a4ef441ecdf7f44f5350f17f1e3a94523620"
+    },
+    {
+      "id": "S26",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/llm/token-meter/README.md",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/llm/token-meter/README.md",
+      "lines": null,
+      "fileSha256": "d1960ea489ff0f65643f157fe64416adbfaf3c6b2025e7b8a63fa75d6f9534c3"
+    },
+    {
+      "id": "S27",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/api/session-controller/src/commands.ts#L161-L196",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/api/session-controller/src/commands.ts",
+      "lines": {
+        "start": 161,
+        "end": 196
+      },
+      "fileSha256": "360cd718c179f2bd7d60b9d77edfe4840cd15d39c0129134b131e5e70c80f74d"
+    },
+    {
+      "id": "S28",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/subagent/subagent/src/child-agent.ts#L219-L277",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/subagent/subagent/src/child-agent.ts",
+      "lines": {
+        "start": 219,
+        "end": 277
+      },
+      "fileSha256": "f4460b85f1ccd611594d1f5a306dd070f9780c531b8924bca9575d06370afd70"
+    },
+    {
+      "id": "S29",
+      "url": "https://github.com/earendil-works/pi/blob/71023aec1546d6d677a65669c5665c0927ce0dd0/packages/ai/scripts/generate-models.ts#L1084-L1102",
+      "repository": "https://github.com/earendil-works/pi",
+      "commit": "71023aec1546d6d677a65669c5665c0927ce0dd0",
+      "path": "packages/ai/scripts/generate-models.ts",
+      "lines": {
+        "start": 1084,
+        "end": 1102
+      },
+      "fileSha256": "c832361208bf21e3cff185b74cb843c1e6cbb621b32e72f5ca67f6c890e4c5e1"
+    },
+    {
+      "id": "S30",
+      "url": "https://github.com/WSL043/dsh-codex-subscription/blob/ccdeabfea440ae745ed86f7998b6586ad696e796/src/index.js#L630-L646",
+      "repository": "https://github.com/WSL043/dsh-codex-subscription",
+      "commit": "ccdeabfea440ae745ed86f7998b6586ad696e796",
+      "path": "src/index.js",
+      "lines": {
+        "start": 630,
+        "end": 646
+      },
+      "fileSha256": "981edf69a4fe5d8b4b464a3c479cfd5cff3fab7873fb09ade6639d867ca24d64"
+    },
+    {
+      "id": "S31",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/core/agent-loop/src/agent.ts",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/core/agent-loop/src/agent.ts",
+      "lines": null,
+      "fileSha256": "cdd0124aa36f995bad8bce7ccb1f7c8b7645f2c4a98b13678348847b94506041"
+    },
+    {
+      "id": "S32",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/api/session-controller/src/agent.ts#L213-L234",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/api/session-controller/src/agent.ts",
+      "lines": {
+        "start": 213,
+        "end": 234
+      },
+      "fileSha256": "c733bb61e19f61799721adbe53531a3b2f5fe61051220bdb653370c3304e229d"
+    }
+  ]
+}

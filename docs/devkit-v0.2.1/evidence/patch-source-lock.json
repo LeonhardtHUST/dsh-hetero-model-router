@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "researchDate": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "purpose": "v0.2.1-development-only-supplement",
+  "repositories": [
+    {
+      "id": "dsh",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079"
+    },
+    {
+      "id": "commitlint",
+      "repository": "https://github.com/conventional-changelog/commitlint",
+      "commit": "622525d831c5e54819b1c6111f3f3ec54b504144"
+    }
+  ],
+  "sources": [
+    {
+      "id": "DEV-S01",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/subagent/tool-subagent/src/index.ts",
+      "symbol": "Config / settingsDefaultRoute / execute",
+      "claim": "配置 toolName、agentOptions、modelSelection、maxDepth；工具参数与派发路径",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/subagent/tool-subagent/src/index.ts",
+      "sha256": "e36b94227403f470dbf66b0b8c230b98e29e115eb1a5ab9766882b923ec9f260"
+    },
+    {
+      "id": "DEV-S02",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/subagent/tool-subagent/src/model-selection.ts",
+      "symbol": "requestedAgentOptions / preflightChildLlmRoute",
+      "claim": "显式参数与配置合并；effort 字段名称；精确 route 的能力预检",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/subagent/tool-subagent/src/model-selection.ts",
+      "sha256": "2eea035d1ed9561c9c2c60f84ab3b67addc548c184441fcea5a058ba781ae998"
+    },
+    {
+      "id": "DEV-S03",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/bundle/web-app/presets/standard.patch.yml",
+      "symbol": "preset-standard / delegation group",
+      "claim": "实际 Agent Preset plugins 和 delegation 子组合的位置示例",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/bundle/web-app/presets/standard.patch.yml",
+      "sha256": "c218f397bd59dc25064388c06e0940d21d6bf303bb8e2575c23eda283fbb6a2a"
+    },
+    {
+      "id": "DEV-S04",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/subagent/subagent-spawn-in-process/src/index.ts",
+      "symbol": "SpawnInProcessProvider",
+      "claim": "spawn 支持 agentOptions/depthLimit；新建子会话需要自包含上下文",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/subagent/subagent-spawn-in-process/src/index.ts",
+      "sha256": "6bb457b871c8a8a3c638affff51665cba08eaf4f3c9e9738d6137d951b8c4ec0"
+    },
+    {
+      "id": "DEV-S05",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/subagent/subagent/src/child-agent.ts",
+      "symbol": "resolveChildDepth / resolveChildAgentOptions",
+      "claim": "绝对深度上限以及父/子模型选项合并",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/subagent/subagent/src/child-agent.ts",
+      "sha256": "f4460b85f1ccd611594d1f5a306dd070f9780c531b8924bca9575d06370afd70"
+    },
+    {
+      "id": "DEV-S06",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/subagent/subagent/src/depth.ts",
+      "symbol": "delegationDepthOf",
+      "claim": "顶层深度 0；持久深度与 runtime 值共同决定深度",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/subagent/subagent/src/depth.ts",
+      "sha256": "3883f5a8694c57f124b704a4c142f9cdfb05410804ccc8053386e92e7f5cbc86"
+    },
+    {
+      "id": "DEV-S07",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/subagent/subagent/src/manager.ts",
+      "symbol": "startLocalNamed / validateModelSelection",
+      "claim": "continuable spawn 的真实模型预检与创建路径",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/subagent/subagent/src/manager.ts",
+      "sha256": "1e7fb34b3c00a8efdc17ce842cdf02978bf7ac2ea77f0f9eb1933fb9d202e6bc"
+    },
+    {
+      "id": "DEV-S08",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "path": "packages/subagent/tool-subagent/src/preset-selection.ts",
+      "symbol": "PresetSelectionConfig / SubagentPresetSelection",
+      "claim": "省略 agentPreset 时继承父 preset；实际 worker composition 需要核实",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/subagent/tool-subagent/src/preset-selection.ts",
+      "sha256": "810453efa044de58153c68992696dca1f1751d869ba82e2f235a3cd0e93aaeaa"
+    },
+    {
+      "id": "DEV-T01",
+      "repository": "https://github.com/conventional-changelog/commitlint",
+      "commit": "622525d831c5e54819b1c6111f3f3ec54b504144",
+      "path": "@commitlint/config-angular/index.js",
+      "symbol": "default export",
+      "claim": "官方 Angular 规则配置；实际安装 21.3.0 的此文件逐字节一致",
+      "url": "https://github.com/conventional-changelog/commitlint/blob/622525d831c5e54819b1c6111f3f3ec54b504144/@commitlint/config-angular/index.js",
+      "sha256": "2d95fffd5c90c924068c4f7923fc7df30e9c4a3e1d1a52bd18a410c4b1cbdeca"
+    },
+    {
+      "id": "DEV-T02",
+      "repository": "https://github.com/conventional-changelog/commitlint",
+      "commit": "622525d831c5e54819b1c6111f3f3ec54b504144",
+      "path": "@commitlint/config-angular/package.json",
+      "symbol": "version / engines",
+      "claim": "config-angular 21.3.0 与 Node >=22.12.0",
+      "url": "https://github.com/conventional-changelog/commitlint/blob/622525d831c5e54819b1c6111f3f3ec54b504144/@commitlint/config-angular/package.json",
+      "sha256": "52b8f6198ad4657d0897f832c2a822419eaa40736914ef33b878e6a08953ceae"
+    },
+    {
+      "id": "DEV-T03",
+      "repository": "https://github.com/conventional-changelog/commitlint",
+      "commit": "622525d831c5e54819b1c6111f3f3ec54b504144",
+      "path": "@commitlint/cli/package.json",
+      "symbol": "version / engines / bin",
+      "claim": "CLI 21.3.0 与 Node >=22.12.0",
+      "url": "https://github.com/conventional-changelog/commitlint/blob/622525d831c5e54819b1c6111f3f3ec54b504144/@commitlint/cli/package.json",
+      "sha256": "9d04b139986fa41c740256d0bcf9700f146d00877f410e6d1ed784453cbbcb24"
+    },
+    {
+      "id": "DEV-T04",
+      "repository": "https://github.com/conventional-changelog/commitlint",
+      "commit": "622525d831c5e54819b1c6111f3f3ec54b504144",
+      "path": "docs/reference/plugins.md",
+      "symbol": "Local Plugins / Rule implementation",
+      "claim": "配置内插件、parsed.header/body/footer、规则返回值与启用方式",
+      "url": "https://github.com/conventional-changelog/commitlint/blob/622525d831c5e54819b1c6111f3f3ec54b504144/docs/reference/plugins.md",
+      "sha256": "4a2fbce0fdf3d6b75b954bfb1244991128e10bed151ad0b0eb36042daa8c3d7c"
+    },
+    {
+      "id": "DEV-T05",
+      "repository": "https://github.com/conventional-changelog/commitlint",
+      "commit": "622525d831c5e54819b1c6111f3f3ec54b504144",
+      "path": "docs/reference/configuration.md",
+      "symbol": "defaultIgnores / config files",
+      "claim": "mjs 配置与默认忽略规则选项",
+      "url": "https://github.com/conventional-changelog/commitlint/blob/622525d831c5e54819b1c6111f3f3ec54b504144/docs/reference/configuration.md",
+      "sha256": "9ed4bfb8dff3a6e0ff99298f782d353b5b907b1a6487d5c1ad259a12c35e63c2"
+    },
+    {
+      "id": "DEV-T06",
+      "repository": "https://github.com/conventional-changelog/commitlint",
+      "commit": "622525d831c5e54819b1c6111f3f3ec54b504144",
+      "path": "docs/guides/local-setup.md",
+      "symbol": "Git hooks / commit-msg",
+      "claim": "commit-msg 接线与 pnpm exec 使用",
+      "url": "https://github.com/conventional-changelog/commitlint/blob/622525d831c5e54819b1c6111f3f3ec54b504144/docs/guides/local-setup.md",
+      "sha256": "57c137bfa3850c5278d48dabe9ac111f7aa05505d1a35ef6f825bae106c17bc6"
+    },
+    {
+      "id": "DEV-T07",
+      "repository": "https://github.com/conventional-changelog/commitlint",
+      "commit": "622525d831c5e54819b1c6111f3f3ec54b504144",
+      "path": "@commitlint/config-angular/README.md",
+      "symbol": "Rules / type-enum",
+      "claim": "所锁 Angular type 列表及规则说明",
+      "url": "https://github.com/conventional-changelog/commitlint/blob/622525d831c5e54819b1c6111f3f3ec54b504144/@commitlint/config-angular/README.md",
+      "sha256": "b5d2d13a2ce535e5f1ef6ca2986db7c635d4258ef3879aa2824f50302e502142"
+    }
+  ],
+  "liveDshValidationPerformed": false
+}

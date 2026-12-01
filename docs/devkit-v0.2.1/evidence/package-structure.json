@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "devkitVersion": "0.2.1",
+  "markdownFiles": 33,
+  "jsonFilesParsed": 17,
+  "acceptanceCases": 32,
+  "developmentEnvironmentChecks": 4,
+  "promptDocuments": 5,
+  "runtimePersonaBlocks": 5,
+  "brokenRelativeLinks": [],
+  "developmentYaml": {
+    "parser": "PyYAML 6.0.3",
+    "pluginEntries": 2,
+    "fixedChildEfforts": [
+      "low",
+      "high"
+    ],
+    "mainEffort": "max",
+    "syntaxAndFieldChecks": "passed",
+    "actualDshLoad": "not-run"
+  },
+  "preservedArchiveFiles": 14,
+  "productionIntegrationTestsRun": false,
+  "liveModelCallsMade": false
+}

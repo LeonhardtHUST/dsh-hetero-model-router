@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "costModelVersion": "au-v1-prior-2026-12-01",
+  "artifactKind": "offline-reference-template",
+  "defaultPreset": "default",
+  "models": {
+    "codex": {
+      "provider": "openai-codex",
+      "model": "gpt-6.1-sol",
+      "label": "OpenAI Codex / GPT-6.1 Sol",
+      "validation": "requires-runtime-validation"
+    },
+    "flash": {
+      "provider": "dsh-opencode-go",
+      "model": "deepseek-v4.1-flash",
+      "label": "DeepSeek flash",
+      "validation": "requires-runtime-validation"
+    }
+  },
+  "planning": {
+    "status": "assumption-unvalidated",
+    "meaning": "Prior planned AU for a hypothetical complete task tree; coefficients are uncalibrated assumptions, not API prices, quota conversion, or measured performance.",
+    "baselineWorkUnit": {
+      "symbol": "U",
+      "referenceRoute": { "provider": "dsh-opencode-go", "model": "deepseek-v4.1-flash" },
+      "referenceEffort": "low",
+      "formula": "U = (I + 0.1 R + W + 4 O) / 1000",
+      "meaning": "One thousand weighted-token units under the fixed reference route and effort; input/cache categories are mutually exclusive.",
+      "frozenBy": "costModelVersion"
+    },
+    "kMeaning": "effortWeights[lane][effort] is the uncalibrated prior U-expansion ratio of that model/effort combination relative to the fixed reference configuration.",
+    "referenceWorkload": 100,
+    "referenceWorkloadScope": "Hypothetical B=100 covers the preplanned complete task tree. Additional retries or escalations are recorded separately; no actual workload or live measurement is asserted.",
+    "modelWeights": { "codex": 4, "flash": 1 },
+    "effortWeights": {
+      "codex": { "medium": 1.15, "high": 1.5, "xhigh": 2 },
+      "flash": { "low": 1, "high": 1.25, "max": 1.8 }
+    }
+  },
+  "presets": {
+    "quality": {
+      "label": "高质量",
+      "mainLane": "codex",
+      "workloadShares": { "codex": 0.7, "flash": 0.3 },
+      "reasoningEfforts": { "codex": "xhigh", "flash": "max" },
+      "maxActiveChildren": 4,
+      "roles": { "scout": "flash", "builder": "codex", "architect": "codex", "reviewer": "codex" }
+    },
+    "default": {
+      "label": "默认",
+      "mainLane": "codex",
+      "workloadShares": { "codex": 0.35, "flash": 0.65 },
+      "reasoningEfforts": { "codex": "high", "flash": "high" },
+      "maxActiveChildren": 3,
+      "roles": { "scout": "flash", "builder": "flash", "architect": "codex", "reviewer": "codex" }
+    },
+    "economy": {
+      "label": "经济",
+      "mainLane": "flash",
+      "workloadShares": { "codex": 0.1, "flash": 0.9 },
+      "reasoningEfforts": { "codex": "medium", "flash": "low" },
+      "maxActiveChildren": 2,
+      "roles": { "scout": "flash", "builder": "flash", "architect": "codex", "reviewer": "flash" }
+    }
+  }
+}
